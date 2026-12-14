@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ec">
+<title>MCP Server Chatbot: Connect VOXYLO to MCP Servers | VOXYLO</title>
+<meta name="description" content="Connect VOXYLO to your MCP servers so your chatbot and AI receptionist can look up orders, stock and bookings. You choose what it can read and write.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://voxylo.cloud/integrations/mcp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VOXYLO">
+<meta property="og:title" content="An MCP server chatbot for your own systems">
+<meta property="og:description" content="Connect VOXYLO to MCP servers and let it answer from live data in your CRM, ERP and internal tools.">
+<meta property="og:url" content="https://voxylo.cloud/integrations/mcp/"><meta property="og:image" content="https://voxylo.cloud/assets/og/mcp.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../../assets/img/mcp/developer-at-monitors.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://voxylo.cloud/#org",
+   "name": "VOXYLO",
+   "url": "https://voxylo.cloud/",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "Kiyado Labs"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://voxylo.cloud/integrations/mcp/#page",
+   "url": "https://voxylo.cloud/integrations/mcp/",
+   "name": "MCP Server Chatbot: Connect VOXYLO to MCP Servers",
+   "description": "Connect VOXYLO to your MCP servers so your chatbot and AI receptionist can look up orders, stock and bookings. You choose what it can read and write.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "VOXYLO",
+    "url": "https://voxylo.cloud/"
+   },
+   "breadcrumb": {
+    "@id": "https://voxylo.cloud/integrations/mcp/#crumbs"
+   },
+   "primaryImageOfPage": "https://voxylo.cloud/assets/img/mcp/developer-at-monitors.webp",
+   "about": {
+    "@id": "https://voxylo.cloud/products/ai-chatbot/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://voxylo.cloud/integrations/mcp/#crumbs",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voxylo.cloud/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Integrations",
+     "item": "https://voxylo.cloud/integrations/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "MCP",
+     "item": "https://voxylo.cloud/integrations/mcp/"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://voxylo.cloud/products/ai-chatbot/#app",
+   "name": "VOXYLO AI Chatbot",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "publisher": {
+    "@id": "https://voxylo.cloud/#org"
+   }
+  }
+ ]
+}
+</script>
+<style>
+:root{--paper:#f6f3ec;--paper2:#eee9df;--white:#fffefa;--ink:#172b3a;--muted:#5f6d75;--line:#ddd8ce;--coral:#d66e58;--coral-dark:#b95643;--sage:#dce6dc;--green:#426d5c;--navy:#203849;--shadow:0 18px 50px rgba(25,43,55,.10);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%;display:block}::selection{background:#f0c8bb}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--coral-dark);display:flex;align-items:center;gap:10px;margin:0}.eyebrow:before{content:'';width:22px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);padding:13px 20px;min-height:49px;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:.2s;cursor:pointer}.btn:hover{background:var(--coral-dark);border-color:var(--coral-dark);transform:translateY(-2px)}.btn.light{background:transparent;color:var(--ink)}.btn.light:hover{background:var(--ink);color:#fff}.btn.coral{background:var(--coral);border-color:var(--coral)}.btn.coral:hover{background:var(--coral-dark)}
+.text-link{font-size:14px;font-weight:700;border-bottom:1px solid var(--coral);padding-bottom:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+.announcement{background:var(--navy);color:#f7f2e8;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.03em}.announcement a{border-bottom:1px solid #ffffff80;margin-left:7px}
+header{position:sticky;top:0;z-index:30;background:#f6f3ecf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.08em;font-weight:700}.brand-mark{width:26px;height:26px;border:2px solid var(--coral);border-radius:50%;display:grid;place-items:center}.brand-mark:after{content:'';width:8px;height:8px;background:var(--coral);border-radius:50%}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600;color:#344957}.navlinks a:hover,.navlinks a[aria-current]{color:var(--coral-dark)}.nav .btn{min-height:42px;padding:9px 15px;font-size:13px}.mobile-toggle{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+.crumbs{font-size:12px;color:var(--muted);padding:18px 0 0}.crumbs span{margin:0 8px;color:#a4aaa9}
+/* hero */
+.hero{padding:40px 0 75px}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.hero-grid>*{min-width:0}.hero h1{font:400 clamp(44px,5vw,68px)/1.04 var(--serif);letter-spacing:-.025em;margin:18px 0 20px}.hero h1 em{font-style:italic;color:var(--coral)}
+.lede{font-size:17px;line-height:1.8;color:#55646e;max-width:560px;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.trustline{display:flex;align-items:center;gap:10px;margin-top:25px;font-size:13px;color:var(--muted)}.trustline b{color:var(--ink)}.trustdot{width:7px;height:7px;background:#6c9878;border-radius:50%;flex:none}
+.hero-image{height:545px;position:relative}.hero-image>img{width:87%;height:100%;margin-left:auto;object-fit:cover;border-radius:48% 48% 3px 3px}
+.image-note{position:absolute;left:0;bottom:28px;background:var(--white);padding:18px 20px;width:250px;box-shadow:var(--shadow);border-left:3px solid var(--coral)}.image-note strong{font:400 23px/1.15 var(--serif);display:block}.image-note small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.proofbar{background:var(--paper2);padding:22px 0}.proof{display:flex;justify-content:space-between;align-items:center;gap:20px}.proof-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);max-width:190px}.proof-item{font:18px var(--serif);color:#55666f;white-space:nowrap}.proof-item b{font:700 11px var(--sans);color:var(--ink);letter-spacing:.08em}
+.section{padding:100px 0;scroll-margin-top:90px}.section-head{max-width:700px;margin-bottom:45px}.section-head h2,.problem-copy h2,.integrations h2,.conversation-copy h2,.cta h2{font:400 clamp(36px,4.1vw,54px)/1.1 var(--serif);letter-spacing:-.02em;margin:15px 0}.section-head p{color:var(--muted);font-size:16px;max-width:620px;margin:0}.center{text-align:center;margin-left:auto;margin-right:auto}.center .eyebrow{justify-content:center}.center .eyebrow:before{display:none}.center p{margin:auto}.white{background:var(--white)}
+/* problem */
+.problem-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:75px;align-items:center}.problem-grid>*{min-width:0}.problem-photo{height:560px;position:relative}.problem-photo img{height:100%;width:100%;object-fit:cover}.note-card{position:absolute;right:-28px;bottom:30px;width:240px;background:var(--sage);padding:22px}.note-card strong{font:400 24px/1.15 var(--serif)}.note-card p{font-size:12px;color:#52645b;margin:8px 0 0}
+.problem-copy>p{font-size:16px;color:var(--muted);line-height:1.85}.ticks{border-top:1px solid var(--line);margin-top:25px}.tick{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.tick i{font-style:normal;color:var(--coral);font-weight:700}.tick strong{font-size:15px;display:block}.tick p{font-size:14px;color:var(--muted);margin:2px 0 0}
+/* uses */
+.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.use-card{background:var(--white);border:1px solid var(--line);padding:26px 24px}.use-num{font:25px var(--serif);color:var(--coral)}.use-card h3{font:400 24px/1.15 var(--serif);margin:12px 0 9px}.use-card p{font-size:14px;color:var(--muted);line-height:1.75;margin:0}.use-card a{border-bottom:1px solid var(--coral)}
+/* guard */
+.guard{background:var(--navy);color:#f7f3eb}.guard .eyebrow{color:#ef9c83}.guard .section-head p{color:#c4cdd0}.guard-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.guard-grid>*{min-width:0}.guard-list{border-top:1px solid #ffffff35}.guard-item{padding:18px 0;border-bottom:1px solid #ffffff35;display:grid;grid-template-columns:30px 1fr;gap:13px}.guard-item .n{color:#ef9c83;font:22px var(--serif)}.guard-item strong{font-size:15px}.guard-item p{font-size:14px;color:#c4cdd0;margin:3px 0 0}
+.handoff-photo{height:520px;position:relative}.handoff-photo img{width:100%;height:100%;object-fit:cover}.handoff-label{position:absolute;bottom:22px;left:22px;background:var(--white);color:var(--ink);padding:16px 19px;max-width:270px;font:22px/1.2 var(--serif)}
+/* practice types */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.type{background:var(--white);border:1px solid var(--line)}.type img{width:100%;height:210px;object-fit:cover}.type div{padding:22px 24px 26px}.type h3{font:400 24px/1.15 var(--serif);margin:0 0 8px}.type p{font-size:14px;color:var(--muted);margin:0}
+/* conversation */
+.conversation-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}.conversation-grid>*{min-width:0}.conversation-copy p{font-size:16px;color:var(--muted);line-height:1.85}
+.chatbox{background:var(--paper);border:1px solid var(--line);padding:23px}.chathead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:13px;font-weight:700}.sample{font-size:10px;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
+.messages{display:grid;gap:12px;padding:20px 0;max-height:420px;overflow-y:auto}.bubble{max-width:84%;padding:12px 14px;font-size:14px;line-height:1.6}.bubble small{display:block;font-size:10px;font-weight:700;margin-bottom:4px;opacity:.65;text-transform:uppercase;letter-spacing:.08em}.patient{background:#e8e1d7;margin-left:auto}.assistant{background:#fff;border:1px solid var(--line)}
+.chatchoices{display:flex;gap:8px;flex-wrap:wrap}.chatchoices button{background:transparent;border:1px solid #c9c3b9;padding:9px 12px;font-size:13px;cursor:pointer;color:var(--ink)}.chatchoices button:hover{border-color:var(--coral);color:var(--coral-dark)}.chatchoices button:disabled{opacity:.4;cursor:default}.disclaimer{font-size:12px;color:var(--muted);margin:14px 0 0}
+/* steps */
+.flow{background:var(--paper2)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{background:var(--white);padding:24px;border-top:2px solid var(--coral)}.step .n{font:27px var(--serif);color:var(--coral)}.step h3{font:400 22px var(--serif);margin:9px 0}.step p{font-size:14px;color:var(--muted);line-height:1.75;margin:0}
+/* integrations */
+.integrations{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}.integrations>*{min-width:0}.integrations p{color:var(--muted);font-size:16px;line-height:1.85}.integration-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.integration{background:var(--white);border:1px solid var(--line);padding:17px;display:block}a.integration:hover{border-color:var(--coral)}.integration b{font-size:15px;display:block}.integration span{font-size:13px;color:var(--muted)}
+.pair{display:flex;justify-content:space-between;gap:24px;align-items:center;background:var(--white);border:1px solid var(--line);padding:26px 30px;margin-top:60px}.pair p{margin:0;font-size:16px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.plan{background:var(--white);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;position:relative}.plan.featured{border:2px solid var(--coral);box-shadow:var(--shadow)}.plan .tag{position:absolute;top:-13px;left:28px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px}.plan h3{font:400 28px var(--serif);margin:0}.plan .for{font-size:14px;color:var(--muted);margin:6px 0 18px;min-height:44px}.price{font:400 44px/1 var(--serif);margin:0}.price small{font:500 14px var(--sans);color:var(--muted)}.plan .meta{font-size:13px;color:var(--muted);margin:8px 0 20px}.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px;flex:1}.plan li{font-size:14px;display:grid;grid-template-columns:20px 1fr}.plan li:before{content:'✓';color:var(--coral);font-weight:700}.plan .btn{width:100%}.plannote{font-size:13px;color:var(--muted);text-align:center;margin-top:22px}
+/* faq */
+.faq-list{border-top:1px solid var(--line);max-width:860px;margin:auto}details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:21px/1.3 var(--serif);color:var(--ink)}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:22px var(--sans);color:var(--coral);transition:.2s}details[open] summary:after{transform:rotate(45deg)}details p{color:var(--muted);font-size:15px;line-height:1.85;padding:0 35px 20px 0;margin:0;max-width:760px}details a{border-bottom:1px solid var(--coral)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rel{display:block;background:var(--white);border:1px solid var(--line);padding:22px}.rel small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-dark);font-weight:700}.rel b{display:block;font:400 21px/1.25 var(--serif);margin-top:8px}.rel:hover{border-color:var(--coral)}
+.cta{background:var(--sage);padding:75px 0}.cta-grid{display:flex;justify-content:space-between;align-items:center;gap:35px}.cta p{font-size:16px;color:#4d6157;max-width:580px;margin:0}.cta .eyebrow{color:var(--green)}
+footer{background:#172b3a;color:#f4f1e9;padding:55px 0 25px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}.footer p,.footer-col a{font-size:13px;color:#c4cdd0}.footer-col strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ef9c83;display:block;margin-bottom:12px}.footer-col{display:grid;align-content:start;gap:9px}.footer-col a:hover{color:#ef9c83}.footer-bottom{border-top:1px solid #ffffff30;margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:#aebbc0}
+@media(max-width:900px){.navlinks{display:none}.mobile-toggle{display:block}.navlinks.open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:74px;left:0;right:0;background:var(--white);padding:20px 24px;border-bottom:1px solid var(--line);gap:14px}.nav>.btn{display:none}.hero-grid,.problem-grid,.guard-grid,.integrations,.conversation-grid{grid-template-columns:1fr;gap:40px}.hero-image{height:470px}.hero-image>img{width:90%}.problem-photo{height:430px}.note-card{right:0}.use-grid,.types,.related{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr;max-width:520px;margin:auto}.steps{grid-template-columns:repeat(2,1fr)}.handoff-photo{height:380px}.cta-grid,.pair{display:block}.cta-grid .btn,.pair .btn{margin-top:18px}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.proof{flex-wrap:wrap}.proof-label{width:100%;max-width:none}.section{padding:75px 0}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.nav{height:64px}.navlinks.open{top:64px}.hero h1{font-size:42px}.hero-image{height:380px}.image-note{width:200px;padding:14px}.image-note strong{font-size:19px}.proof-item{font-size:15px}.use-grid,.steps,.integration-list,.types,.related{grid-template-columns:1fr}.problem-photo{height:340px}.note-card{width:200px}.handoff-photo{height:300px}.footer-bottom{display:grid;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.plan{background:var(--white);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;position:relative}.plan.featured{border:2px solid var(--coral);box-shadow:var(--shadow)}.plan .tag{position:absolute;top:-13px;left:28px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px}.plan h3{font:400 28px var(--serif);margin:0}.plan .for{font-size:14px;color:var(--muted);margin:6px 0 18px;min-height:44px}.price{font:400 44px/1 var(--serif);margin:0}.price small{font:500 14px var(--sans);color:var(--muted)}.plan .meta{font-size:13px;color:var(--muted);margin:8px 0 20px}.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px;flex:1}.plan li{font-size:14px;display:grid;grid-template-columns:20px 1fr}.plan li:before{content:'✓';color:var(--coral);font-weight:700}.plan .btn{width:100%}.plannote{font-size:13px;color:var(--muted);text-align:center;margin-top:22px}
+/* saas extras */
+.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.checklist>div{background:var(--paper);border:1px solid var(--line);padding:22px 24px;border-top:2px solid var(--coral)}.checklist b{font:400 21px/1.25 var(--serif);display:block;margin-bottom:6px}.checklist p{font-size:14px;color:var(--muted);margin:0}
+.teamband{position:relative;overflow:hidden}.teamband img{width:100%;height:420px;object-fit:cover}.teamcopy{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(23,43,58,.92) 55%);color:#fff;padding:120px 0 40px}.teamcopy h2{font:400 clamp(30px,3.6vw,46px)/1.1 var(--serif);margin:10px 0;max-width:760px}.teamcopy p{max-width:640px;color:#dfe6e8;margin:0}.teamcopy .eyebrow{color:#f2a08c}
+@media(max-width:900px){.checklist{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr;max-width:520px;margin:auto}}
+@media(max-width:560px){.checklist{grid-template-columns:1fr}.teamband img{height:520px}}
+.type h3 a{color:inherit;text-decoration:none}.type h3 a:hover{color:var(--coral)}.type h3 a:after{content:" →";color:var(--coral)}
+</style>
+<link rel="stylesheet" href="../../assets/site-nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announcement">Already running MCP servers? <a href="#setup">See the setup steps →</a></div>
+<header class="vx-header"><div class="vx-nav">
+ <a class="vx-brand" href="../../Home.html" aria-label="VOXYLO home"><span class="vx-mark" aria-hidden="true"></span>VOXYLO</a>
+ <nav class="vx-links" id="vxLinks" aria-label="Main navigation">
+  <div class="vx-drop"><button type="button" aria-expanded="false">Products <span>⌄</span></button><div class="vx-panel vx-wide"><div class="vx-cols"><div class="vx-group"><span class="vx-head">For phone calls</span><a class="vx-main" href="../../products/ai-receptionist/">AI Voice Receptionist</a><a class="vx-sub" href="../../solutions/small-business/ai-receptionist/">For small business</a><a class="vx-sub" href="../../industries/healthcare/dental-answering-service/">Dental answering service</a><a class="vx-sub" href="../../industries/healthcare/medical-answering-service/">Medical answering service</a></div><div class="vx-group"><span class="vx-head">For your website</span><a class="vx-main" href="../../products/ai-chatbot/">Website AI Chat</a><a class="vx-sub" href="../../solutions/ai-sales-chatbot/">AI sales chatbot</a><a class="vx-sub" href="../../resources/add-ai-chatbot-to-website/">How to add it to your site</a></div><div class="vx-group"><span class="vx-head">Platform</span><a class="vx-main" href="../../Home.html#how-it-works">How VOXYLO works</a><a class="vx-sub" href="../../integrations/">Integrations</a></div></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Solutions <span>⌄</span></button><div class="vx-panel vx-wide"><div class="vx-cols"><div class="vx-group"><span class="vx-head">By business size</span><a class="vx-main" href="../../solutions/small-business/">Small business</a><a class="vx-sub" href="../../solutions/small-business/ai-receptionist/">AI receptionist for small business</a><a class="vx-main" href="../../solutions/enterprise/">Enterprise</a></div><div class="vx-group"><span class="vx-head">By goal &amp; team</span><a class="vx-main" href="../../solutions/ai-sales-chatbot/">AI sales chatbot</a><a class="vx-main" href="../../solutions/saas/">SaaS companies</a></div></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Industries <span>⌄</span></button><div class="vx-panel vx-wide"><a class="vx-all" href="../../industries/">All industries →</a><div class="vx-cols"><div class="vx-group"><a class="vx-main" href="../../industries/healthcare/">Healthcare</a><a class="vx-sub" href="../../industries/healthcare/clinics/">Medical clinics</a><a class="vx-sub" href="../../industries/healthcare/dental/">Dental offices</a><a class="vx-sub" href="../../industries/healthcare/dental-answering-service/">Dental answering service</a><a class="vx-sub" href="../../industries/healthcare/medical-answering-service/">Medical answering service</a></div><div class="vx-group"><a class="vx-main" href="../../industries/travel/">Travel</a><a class="vx-sub" href="../../industries/travel/hotels/">Hotels</a><a class="vx-sub" href="../../industries/travel/tour-operators/">Tour operators</a></div><div class="vx-group"><a class="vx-main" href="../../industries/real-estate/">Real estate</a><a class="vx-sub" href="../../industries/real-estate/property-management/">Property management</a></div><div class="vx-group"><a class="vx-main" href="../../industries/insurance/">Insurance</a><a class="vx-sub" href="../../industries/insurance/use-cases/">Insurance use cases</a></div><div class="vx-group"><a class="vx-main" href="../../industries/ecommerce/">E-commerce</a></div><div class="vx-group"><a class="vx-main" href="../../industries/home-services/">Home services</a></div><div class="vx-group"><a class="vx-main" href="../../industries/education/">Education</a></div><div class="vx-group"><a class="vx-main" href="../../industries/automotive/">Automotive</a></div><div class="vx-group"><a class="vx-main" href="../../industries/financial-services/">Financial services</a></div><div class="vx-group"><a class="vx-main" href="../../industries/legal/">Legal</a></div><div class="vx-group"><a class="vx-main" href="../../industries/manufacturing/">Manufacturing</a></div></div></div></div><div class="vx-drop"><button type="button" aria-expanded="false">Integrations <span>⌄</span></button><div class="vx-panel vx-wide"><a class="vx-all" href="../../integrations/">All integrations →</a><div class="vx-cols"><div class="vx-group"><span class="vx-head">Websites & stores</span><a class="vx-sub" href="../../integrations/wordpress/">WordPress</a><a class="vx-sub" href="../../integrations/shopify/">Shopify</a><a class="vx-sub" href="../../integrations/woocommerce/">WooCommerce</a></div><div class="vx-group"><span class="vx-head">Google Workspace</span><a class="vx-sub" href="../../integrations/google-calendar/">Google Calendar</a><a class="vx-sub" href="../../integrations/google-drive/">Google Drive</a><a class="vx-sub" href="../../integrations/google-sheets/">Google Sheets</a></div><div class="vx-group"><span class="vx-head">CRM, ERP & payments</span><a class="vx-sub" href="../../integrations/hubspot/">HubSpot</a><a class="vx-sub" href="../../integrations/sap/">SAP</a><a class="vx-sub" href="../../integrations/stripe/">Stripe</a></div><div class="vx-group"><span class="vx-head">Dental practice software</span><a class="vx-sub" href="../../integrations/dentrix/">Dentrix</a><a class="vx-sub" href="../../integrations/open-dental/">Open Dental</a></div><div class="vx-group"><span class="vx-head">Messaging</span><a class="vx-sub" href="../../integrations/whatsapp/">WhatsApp</a></div><div class="vx-group"><span class="vx-head">For developers</span><a class="vx-sub" href="../../integrations/rest-api/">REST API</a><a class="vx-sub" href="../../integrations/mcp/">MCP servers</a></div></div></div></div><div class="vx-drop"><button type="button" aria-expanded="false">Resources <span>⌄</span></button><div class="vx-panel vx-wide vx-narrow"><div class="vx-cols"><div class="vx-group"><span class="vx-head">Guides</span><a class="vx-sub" href="../../resources/add-ai-chatbot-to-website/">How to add an AI chatbot to your website</a></div><div class="vx-group"><span class="vx-head">Help &amp; policies</span><a class="vx-sub" href="../../contact/">Contact us</a><a class="vx-sub" href="../../privacy/">Privacy policy</a><a class="vx-sub" href="../../terms/">Terms of service</a><a class="vx-sub" href="../../cookies/">Cookie policy</a></div></div></div></div><a href="../../contact/">Contact</a>
+ </nav>
+ <div class="vx-actions"><a class="vx-text" href="../../Home.html#how-it-works">Explore VOXYLO</a><a class="vx-btn" href="../../contact/">Talk to our team <span>↗</span></a><button class="vx-toggle" id="vxToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="vxLinks">☰</button></div>
+</div></header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../../Home.html">Home</a><span>/</span><a href="../../integrations/">Integrations</a><span>/</span>MCP</nav>
+
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <p class="eyebrow">VOXYLO + MCP servers</p>
+  <h1>An MCP server chatbot that <em>answers from your own systems.</em></h1>
+  <p class="lede">"Where's my order?" "Is the HX-220 in stock?" "Can you move my booking to Friday?" Answering those needs live data from systems a website can't see. VOXYLO connects to MCP servers, so your chatbot and AI receptionist can call the tools you expose, read the answer and reply in plain language. You decide which tools it can use, what it can change and when a person has to approve.</p>
+  <div class="actions"><a class="btn coral" href="../../contact/#message">Book a technical demo ↗</a><a class="btn light" href="#sample-chat">See it in a sample chat</a></div>
+  <div class="trustline"><span class="trustdot"></span><span><b>Read-only until you say otherwise.</b><br>Write actions are switched on tool by tool. [Confirm.]</span></div>
+ </div>
+ <div class="hero-image">
+  <img src="../../assets/img/mcp/developer-at-monitors.webp" width="1000" height="1200" alt="Developer working at a desk with two monitors" fetchpriority="high">
+  <div class="image-note"><strong>Your tools, its answers.</strong><small>On website chat and phone calls.</small></div>
+ </div>
+</div></section>
+
+<div class="proofbar"><div class="wrap proof">
+ <div class="proof-label">One protocol for the systems you already run</div>
+ <div class="proof-item"><b>CRM</b> &nbsp;Contacts and deals</div>
+ <div class="proof-item"><b>ERP</b> &nbsp;Orders and stock</div>
+ <div class="proof-item"><b>BOOKINGS</b> &nbsp;Calendars and slots</div>
+ <div class="proof-item"><b>INTERNAL</b> &nbsp;Your own tools</div>
+</div></div>
+
+<section class="section white"><div class="wrap problem-grid">
+ <div class="problem-photo">
+  <img src="../../assets/img/mcp/code-on-screens.webp" width="1000" height="1200" alt="Laptop and monitors showing code on a developer desk" loading="lazy">
+  <div class="note-card"><strong>Website content only goes so far.</strong><p>Customers ask about their own data.</p></div>
+ </div>
+ <div class="problem-copy">
+  <p class="eyebrow">Why MCP</p>
+  <h2>Your website explains things. Your systems know things.</h2>
+  <p>A chatbot trained only on your website can explain your returns policy. It can't tell a customer that their return was received on Tuesday. That answer lives in your order system, your CRM or a database your team built.</p>
+  <p>The Model Context Protocol (MCP) is an open standard for giving AI assistants access to tools and data. If you already run an MCP server, or your vendor offers one, VOXYLO can use it without a custom integration project.</p>
+  <div class="ticks">
+   <div class="tick"><i>✓</i><div><strong>No custom connector per system</strong><p>One MCP connection can expose many tools.</p></div></div>
+   <div class="tick"><i>✓</i><div><strong>Live answers</strong><p>Order status, stock, availability and account details at the moment of asking.</p></div></div>
+   <div class="tick"><i>✓</i><div><strong>Your rules</strong><p>You choose which tools are switched on, and for which conversations.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="section-head center"><p class="eyebrow">What it can do</p><h2>What an MCP server chatbot does for your customers.</h2><p>A few of the jobs teams connect through MCP. Anything you expose as a tool can be used the same way.</p></div>
+ <div class="use-grid">
+  <article class="use-card"><div class="use-num">01</div><h3>Order and delivery status</h3><p>Looks up the order after checking who is asking, then explains where it is.</p></article>
+  <article class="use-card"><div class="use-num">02</div><h3>Stock and pricing</h3><p>Checks live stock and customer-specific prices from your ERP.</p></article>
+  <article class="use-card"><div class="use-num">03</div><h3>Bookings</h3><p>Finds open slots and books, moves or cancels appointments.</p></article>
+  <article class="use-card"><div class="use-num">04</div><h3>CRM updates</h3><p>Creates or updates a lead with what the customer said. [Confirm write tools.]</p></article>
+  <article class="use-card"><div class="use-num">05</div><h3>Account questions</h3><p>Balances, plan details and renewal dates, after verification.</p></article>
+  <article class="use-card"><div class="use-num">06</div><h3>Internal knowledge</h3><p>Reads approved documents and records your team keeps outside the website.</p></article>
+ </div>
+</div></section>
+
+<section class="section guard"><div class="wrap guard-grid">
+ <div>
+  <div class="section-head" style="margin-bottom:28px"><p class="eyebrow">Control</p><h2>It only uses the tools you allow.</h2><p>Connecting a server does not switch everything on. You decide tool by tool.</p></div>
+  <div class="guard-list">
+   <div class="guard-item"><div class="n">01</div><div><strong>Allow-list of tools</strong><p>Only the tools you enable are ever called. [Confirm.]</p></div></div>
+   <div class="guard-item"><div class="n">02</div><div><strong>Read before write</strong><p>Start read-only. Add write actions when you are ready.</p></div></div>
+   <div class="guard-item"><div class="n">03</div><div><strong>Approval for sensitive actions</strong><p>Refunds, cancellations or record changes can wait for a person. [Confirm.]</p></div></div>
+   <div class="guard-item"><div class="n">04</div><div><strong>A log of every call</strong><p>See which tool was used, when, and what came back.</p></div></div>
+  </div>
+ </div>
+ <div class="handoff-photo">
+  <img src="../../assets/img/mcp/engineer-in-server-room.webp" width="1000" height="1100" alt="Engineer holding a tablet in a server corridor" loading="lazy">
+  <div class="handoff-label">Your servers, your permissions.</div>
+ </div>
+</div></section>
+
+<section class="section white"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Common connections</p><h2>Connect a CRM, an ERP or something you built.</h2><p>Use a vendor MCP server, an open-source one or your own.</p></div>
+ <div class="types">
+  <article class="type"><img src="../../assets/img/mcp/crm-dashboard.webp" width="700" height="480" alt="Laptop showing a sales dashboard" loading="lazy"><div><h3><a href="../../integrations/hubspot/">CRM</a></h3><p>Look up contacts, log conversations and create leads. Also available as a ready-made HubSpot connection.</p></div></article>
+  <article class="type"><img src="../../assets/img/mcp/erp-warehouse.webp" width="700" height="480" alt="Large warehouse with shelves of yellow boxes" loading="lazy"><div><h3><a href="../../integrations/sap/">ERP and inventory</a></h3><p>Stock, pricing, orders and delivery dates. SAP also has a ready-made connection.</p></div></article>
+  <article class="type"><img src="../../assets/img/mcp/internal-analytics.webp" width="700" height="480" alt="Monitor showing charts and analytics" loading="lazy"><div><h3>Your own tools</h3><p>Wrap an internal API or database as MCP tools and VOXYLO can use them.</p></div></article>
+ </div>
+ <div class="pair"><p><b>No MCP server yet?</b> Use the <a class="text-link" href="../../integrations/rest-api/">REST API integration</a> instead, or browse <a class="text-link" href="../../integrations/">all integrations</a>.</p><a class="btn light" href="../../integrations/">All integrations</a></div>
+</div></section>
+
+<section class="section" id="sample-chat"><div class="wrap conversation-grid">
+ <div class="conversation-copy">
+  <p class="eyebrow">A sample chat</p>
+  <h2>See it use your tools mid-conversation.</h2>
+  <p>This is an example distributor, Northline Supply. VOXYLO is connected to its MCP server, which exposes order, stock and pricing tools.</p>
+  <p>Tap a question to see the answer.</p>
+  <a class="text-link" href="../../products/ai-chatbot/">How the AI chatbot works ↗</a>
+ </div>
+ <div class="chatbox">
+  <div class="chathead"><span>Northline Supply · website chat</span><span class="sample">Example</span></div>
+  <div class="messages" id="messages" aria-live="polite">
+   <div class="bubble patient"><small>Customer</small>Hi, where's order 45813?</div>
+   <div class="bubble assistant"><small>VOXYLO</small>I can check that. Could you confirm the email on your account?</div>
+   <div class="bubble patient"><small>Customer</small>orders@baylinebuild.com</div>
+   <div class="bubble assistant"><small>VOXYLO</small>Thanks. Order 45813 left our depot yesterday and is due tomorrow before noon. Here is the tracking link.</div>
+  </div>
+  <div class="chatchoices">
+   <button type="button" data-reply="0">In stock?</button>
+   <button type="button" data-reply="1">Change delivery</button>
+   <button type="button" data-reply="2">Invoice copy</button>
+   <button type="button" data-reply="3">Something else</button>
+  </div>
+  <p class="disclaimer">Example chat for a fictional business.</p>
+ </div>
+</div></section>
+
+<section class="section flow" id="setup"><div class="wrap">
+ <div class="section-head center"><p class="eyebrow">Setup</p><h2>How to connect VOXYLO to MCP servers.</h2><p>A quick install guide. Most teams have their first tool working in an afternoon.</p></div>
+ <div class="steps">
+  <article class="step"><div class="n">01</div><h3>Get your server address</h3><p>The URL of your MCP server, or of the vendor server you want to use. [Confirm supported transports.]</p></article>
+  <article class="step"><div class="n">02</div><h3>Add it in VOXYLO</h3><p>Paste the address and authenticate, for example with an API key or OAuth. [Confirm.]</p></article>
+  <article class="step"><div class="n">03</div><h3>Pick the tools</h3><p>VOXYLO lists the tools the server offers. Switch on the ones it may use, and mark which need approval.</p></article>
+  <article class="step"><div class="n">04</div><h3>Test, then go live</h3><p>Ask test questions in the preview, check the tool log, then turn it on for chat and phone.</p></article>
+ </div>
+</div></section>
+
+<section class="section white"><div class="wrap">
+ <div class="integrations">
+  <div>
+   <p class="eyebrow">Other ways to connect</p>
+   <h2>The MCP integration sits alongside the others.</h2>
+   <p>Use ready-made connections where they exist and MCP for the rest.</p>
+   <a class="text-link" href="../../integrations/">Explore integrations ↗</a>
+  </div>
+  <div class="integration-list">
+   <a class="integration" href="../../integrations/hubspot/"><b>HubSpot</b><span>CRM</span></a>
+   <a class="integration" href="../../integrations/sap/"><b>SAP</b><span>ERP</span></a>
+   <a class="integration" href="../../integrations/shopify/"><b>Shopify</b><span>Online stores</span></a>
+   <a class="integration" href="../../integrations/google-sheets/"><b>Google Sheets</b><span>Simple data</span></a>
+   <a class="integration" href="../../integrations/rest-api/"><b>REST API</b><span>Any HTTP API</span></a>
+   <a class="integration" href="../../integrations/"><b>All integrations</b><span>Browse the list</span></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="teamband" aria-label="For your developers">
+ <img src="../../assets/img/mcp/team-building.webp" width="1800" height="700" alt="Team working together on laptops around a table" loading="lazy">
+ <div class="teamcopy"><div class="wrap">
+  <p class="eyebrow">For your developers</p>
+  <h2>Build the tool once. Use it on chat and phone.</h2>
+  <p>The same MCP tools serve your website chatbot and your AI receptionist.</p>
+ </div></div>
+</section>
+
+<section class="section white"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Read and write</p><h2>What the AI can read and write.</h2><p>Examples of what teams usually allow, from safest to most sensitive.</p></div>
+ <div class="checklist">
+  <div><b>Read: public information</b><p>Product details, stock levels, opening times.</p></div>
+  <div><b>Read: customer records</b><p>Orders, bookings and account details, after verification.</p></div>
+  <div><b>Write: new records</b><p>Leads, tickets and call notes.</p></div>
+  <div><b>Write: bookings</b><p>Create, move or cancel appointments.</p></div>
+  <div><b>Write: changes to orders</b><p>Usually with a person approving first.</p></div>
+  <div><b>Never: anything you leave off</b><p>Tools you do not enable are never called.</p></div>
+ </div>
+</div></section>
+
+<section class="section white" id="faq"><div class="wrap">
+ <div class="section-head center"><p class="eyebrow">Questions about MCP</p><h2>Good to know before you start.</h2></div>
+ <div class="faq-list">
+  <details><summary>What is MCP?</summary><p>The Model Context Protocol is an open standard that lets AI assistants use tools and read data from other systems through MCP servers.</p></details>
+  <details><summary>What is an MCP server chatbot?</summary><p>A chatbot that connects to MCP servers to look up and update information in your systems while it talks to customers.</p></details>
+  <details><summary>How do I connect VOXYLO to MCP servers?</summary><p>Add your server address in VOXYLO, authenticate, choose which tools it may use, test in the preview and go live. The <a href="#setup">setup steps</a> above cover each part.</p></details>
+  <details><summary>Can it change data, or only read it?</summary><p>Both, if you allow it. Most teams start read-only and switch on write tools one at a time, with approval for sensitive actions. [Confirm approval feature.]</p></details>
+  <details><summary>Does the AI receptionist use MCP too?</summary><p>Yes. The same tools work on phone calls and website chat.</p></details>
+  <details><summary>Do I need a developer?</summary><p>If you already have an MCP server, no. Building a new one for an internal system usually needs a developer.</p></details>
+  <details><summary>How much does it cost?</summary><p>See <a href="../../contact/#message">VOXYLO pricing</a>. [Confirm which plans include MCP.]</p></details>
+ </div>
+</div></section>
+
+<section class="section" style="padding-top:80px"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Keep reading</p><h2>Related pages.</h2></div>
+ <div class="related">
+  <a class="rel" href="../../integrations/rest-api/"><small>Integration</small><b>REST API integration</b></a>
+  <a class="rel" href="../../solutions/enterprise/"><small>Solution</small><b>Enterprise AI chatbot</b></a>
+  <a class="rel" href="../../products/ai-chatbot/"><small>Platform</small><b>How the platform works</b></a>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-grid">
+ <div><p class="eyebrow">See it with your systems</p><h2>Bring your MCP server.<br>We'll connect it live.</h2><p>In the technical demo, VOXYLO calls your own tools and answers from your own data.</p></div>
+ <a class="btn coral" href="../../contact/#message">Book a technical demo ↗</a>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">
+ <div class="footer-grid">
+  <div class="footer-brand"><a class="brand" href="../../Home.html"><span class="brand-mark" aria-hidden="true"></span>VOXYLO</a><p>Thoughtful customer conversations, with a real team behind the technology.<br><br>A Kiyado Labs product by Kiyado Innovations LLP.</p></div>
+  <div class="footer-col"><strong>Products</strong><a href="../../products/ai-chatbot/">AI Chatbot</a><a href="../../products/ai-receptionist/">AI Receptionist</a><a href="../../products/ai-chatbot/">Platform</a><a href="../../contact/#message">Pricing</a></div>
+  <div class="footer-col"><strong>Solutions</strong><a href="../../solutions/saas/">SaaS</a><a href="../../solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="../../solutions/enterprise/">Enterprise</a><a href="../../solutions/small-business/">Small business</a></div>
+  <div class="footer-col"><strong>Industries</strong><a href="../../industries/healthcare/">Healthcare</a><a href="../../industries/real-estate/">Real estate</a><a href="../../industries/insurance/">Insurance</a><a href="../../industries/travel/">Travel</a></div>
+  <div class="footer-col"><strong>Company</strong><a href="../../contact/">About</a><a href="../../contact/#message">Book a demo</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
+ </div>
+ <div class="footer-bottom"><span>© 2026 VOXYLO · Kiyado Innovations LLP</span><span>Built by people. Supported by people.</span></div>
+</div></footer>
+<script>
+
+const R=[["Do you have 40 of the HX-220 valves?", "Yes, 126 are in stock at the Leeds depot. At your account price they are £18.40 each. Would you like a quote?"], ["Can you deliver it Friday instead?", "I can request that. Delivery changes need a quick check from our logistics team, so I've passed it on and they'll confirm by 3pm."], ["Can I get a copy of invoice INV-2291?", "I've emailed a copy of INV-2291 to the address on your account."], ["I need to talk about a damaged pallet.", "I'm sorry about that. I'm passing you to Kim in customer service with this conversation, so you won't need to repeat anything."]];
+const m=document.getElementById('messages');document.querySelectorAll('[data-reply]').forEach(b=>b.addEventListener('click',()=>{const [q,a]=R[+b.dataset.reply];[['patient',"Customer",q],['assistant','VOXYLO',a]].forEach(([c,w,x])=>{const d=document.createElement('div');d.className='bubble '+c;const s=document.createElement('small');s.textContent=w;d.append(s,x);m.appendChild(d)});m.scrollTop=m.scrollHeight;b.disabled=true}));
+</script>
+<script src="../../assets/site-nav.js"></script>
+</body>
+</html>
