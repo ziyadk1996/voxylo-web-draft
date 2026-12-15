@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Global component rules: loaded on EVERY page (after components.css).
+   One rule per pattern, so every page looks the same.
+     1. Sections        2. Headings       3. Cards
+     4. Images          5. CTA card       6. Motion
+   ========================================================================== */
+
+/* ---- 1. Sections ---- */
+.section { padding-block:clamp(64px, 5vw + 32px, 96px); }
+.section-head { max-width: 760px; }
+
+/* ---- 2. Headings: big but never more than 2–3 lines ---- */
+.hero h1, main h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--ls-display); max-width: 18ch; }
+.center h1, .center h2, h1.center, h2.center { margin-inline:auto; }
+main h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 24ch; }
+.section-head h2, .center h2 { max-width: 28ch; }
+main h3 { font-size: var(--fs-h3); }
+
+/* ---- 3. Cards: one surface for every card type ---- */
+.card,
+.use-card, .type, .rel, .integration, .plan, .step, .checklist > div, .pair, .chatbox,
+.route, .ind, .industry, .product-card, .platform, .toc, .callout, .note, .faq-list details {
+  background:var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.faq-list { border-top: 0; display: grid; gap:8px; }
+.faq-list details { padding:0 20px; }
+.faq-list details[open] { border-color:var(--color-primary); }
+.card, .type, .rel, .use-card, .route, .ind, .industry, .product-card { overflow: hidden; }
+:is(a.card, a.integration, .rel, .type, .use-card, .route, .ind, .industry, .product-card) {
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+:is(a.card, a.integration, .rel, .type, .use-card, .route, .ind, .industry, .product-card):hover {
+  transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color:var(--color-primary);
+}
+/* Floating notes on photos */
+.image-note, .note-card, .handoff-label, .photo-note {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+
+/* ---- 4. Images: one style for every content photo ----
+   Standalone photos: rounded + soft shadow.
+   Photos inside a card: the card does the rounding, so only the top edge shows. */
+.hero-image > img, .hero-photo, .hero-visual > img, .problem-photo img, .handoff-photo img,
+.experience-photo img, .setup-photo img, .people-photo img, main figure img, main img.photo,
+.teamband img {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-hover);
+}
+:is(.type, .route, .ind, .industry, .product-card) > img {
+  border-radius: 0 !important; box-shadow: none; display: block; width: 100%;
+}
+.avatar-stack img, .support-signoff img { border-radius: 50% !important; box-shadow: none; }
+/* Full-width team band becomes a rounded card inside the page width */
+.teamband { width: min(var(--max), calc(100% - var(--gutter) * 2)); margin:0 auto clamp(48px, 6vw, 96px); border-radius: var(--radius-lg); }
+.teamband img { box-shadow: none; }
+
+/* ---- 5. CTA above the footer: gradient card (same look as the mega menu card) ---- */
+.cta-band { padding:clamp(48px, 6vw, 96px) 0; background:transparent; }
+.cta-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap:32px; flex-wrap: wrap;
+  padding:clamp(32px, 4vw, 56px);
+  border-radius: calc(var(--radius-lg) + 6px);
+  color:var(--color-text-on-dark);
+  background:radial-gradient(520px 320px at 100% 0%, rgba(141, 191, 88, .38), transparent 70%),
+    radial-gradient(420px 260px at 0% 100%, rgba(141, 191, 88, .14), transparent 70%),
+    linear-gradient(140deg, var(--brand-teal), var(--brand-teal-ink));
+  box-shadow: 0 24px 60px rgba(0, 61, 53, .25);
+}
+.cta-copy { max-width: 620px; }
+.cta-card h2 { color:#fff; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); margin:12px 0 8px; max-width: 22ch; }
+.cta-card .eyebrow { color: var(--color-accent-on-dark); }
+.cta-card p { color: var(--color-text-muted-on-dark); margin:0; }
+.cta-actions { display: flex; gap:12px; flex-wrap: wrap; }
+.cta-actions .btn { background:var(--brand-lime); border-color:var(--brand-lime); color:var(--color-text); }
+.cta-actions .btn:hover { background:var(--brand-lime-light); border-color:var(--brand-lime-light); color:var(--color-text); }
+.cta-actions .btn + .btn { background:transparent; border-color:rgba(255, 255, 255, .5); color:#fff; }
+.cta-actions .btn + .btn:hover { background:#fff; border-color:#fff; color:var(--color-text); }
+
+/* ---- 6. Motion: minimal, and off for people who ask for less motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+  .btn, .vx-btn { transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition); }
+  .btn:hover, .vx-btn:hover { box-shadow: 0 8px 20px rgba(0, 61, 53, .18); }
+}
+
+@media (max-width: 760px) {
+  .cta-card { flex-direction: column; align-items: flex-start; }
+  main h2 { max-width: none; }
+}
+
+/* ---- 7. Buttons: EVERY button is a pill (strict) ---- */
+.btn, input[type="submit"], input[type="button"],
+main button:not(.faq-q):not([role="tab"]),
+.cta-actions a, .vx-btn, .vx-feature-btn {
+  border-radius: var(--radius-pill) !important;
+}
+main button:not(.faq-q):not([role="tab"]) { min-height: 44px; padding-inline: 20px; }
+.chatchoices button { min-height: 36px; padding-inline: 14px; }
+
+/* ---- 8. Boxes: every bordered or filled box is rounded (strict) ---- */
+.kpi, .pref, .tip, .url-demo, .chat, .tablewrap, .callout, .note, .demo, .widget {
+  border-radius: var(--radius-lg) !important; overflow: hidden;
+}
+.pref-actions { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+main input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), main select, main textarea { border-radius: var(--radius) !important; }
+
+/* ---- 9. Hero (strict) ----
+   - Headline: max 3 lines (size capped by --fs-display, no ch limit in a hero column)
+   - Note card overlaps the photo's left edge by 64px only, never sits on top of it
+   - On phones the card sits under the photo, overlapping its bottom by 32px */
+.hero h1 { max-width: none; }
+.hero .lede { max-width: 54ch; }
+@media (min-width: 901px) {
+  .hero-image > img { width: calc(100% - 136px) !important; margin-left: auto; }
+  .image-note { left: 0 !important; width: 200px !important; bottom: 40px !important; }
+  .hero-visual > .hero-photo { width: calc(100% - 136px) !important; margin-left: auto; }
+  .hero-visual > .photo-note { left: 0 !important; width: 200px !important; }
+  .hero-visual > img.hero-photo[style*="absolute"], .hero-visual > .hero-photo { inset: auto; }
+}
+@media (min-width: 901px) {
+  /* product pages: big demo card + photo */
+  .hero-visual:has(> .chat) > .hero-photo, .hero-visual:has(> .call) > .hero-photo { position: absolute; inset: 0 0 0 220px !important; width: calc(100% - 220px) !important; height: 100% !important; }
+  .hero-visual > .chat, .hero-visual > .call { left: 0 !important; bottom: -32px !important; top: auto !important; width: 300px !important; }
+}
+@media (max-width: 900px) {
+  .hero-visual { min-height: 0 !important; }
+  .hero-visual > .hero-photo { position: relative !important; inset: auto !important; width: 100% !important; height: 320px !important; }
+  .hero-visual > .chat, .hero-visual > .call, .hero-visual > .photo-note {
+    position: relative !important; inset: auto !important; width: auto !important; margin: -32px 16px 0 !important;
+  }
+}
+
+/* ---- 10. Proof strip under the hero: floating card with dividers ---- */
+.proofbar { background: transparent !important; padding: 0 !important; position: relative; z-index: 2; margin-top: -24px; }
+.proof {
+  display: grid !important; grid-template-columns: minmax(140px, .8fr) repeat(auto-fit, minmax(150px, 1fr)); align-items: center; gap: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 20px 8px;
+}
+.proof-label { font-size: var(--fs-xs) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--color-text-muted) !important; padding: 0 20px; max-width: none !important; }
+.proof-item {
+  display: flex !important; flex-direction: column; gap: 4px; padding: 4px 20px; border-left: 1px solid var(--color-border);
+  font: 600 1rem/1.3 var(--font-body) !important; color: var(--color-text) !important; white-space: normal !important;
+}
+.proof-item b { font: 700 12px/1.2 var(--font-body) !important; letter-spacing: .08em !important; color: var(--color-accent-text) !important; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .proof { grid-template-columns: 1fr 1fr; row-gap: 16px; padding: 16px 4px; }
+  .proof-label { grid-column: 1 / -1; }
+  .proof-item:nth-child(2n) { border-left: 0; }
+}
+/* Home hero has two notes: both sit on the photo's left edge (64px overlap), stacked */
+@media (min-width: 901px) {
+  .hero-visual > .call-card { left: 0 !important; right: auto !important; top: 32px !important; bottom: auto !important; width: 216px !important; }
+}
+@media (max-width: 900px) { .hero-visual > .call-card { display: none; } }
+.proof { background: var(--color-surface) !important; border: 1px solid var(--color-border) !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-sm) !important; }
+@media (min-width: 901px) { .hero-grid { grid-template-columns: 1.15fr .85fr !important; gap: 56px !important; } }
+/* Hero headings over 60 characters get class="is-long": smaller cap keeps them within 3 lines */
+.hero h1.is-long, main h1.is-long { font-size: clamp(1.875rem, 1.4rem + 1.4vw, 2.375rem); }
+
+/* ---- 11. No dated patterns (strict) ----
+   - Eyebrows: plain small teal label, no dash line
+   - Step / list numbers: 32px round badge, never a big coloured numeral
+   - No accent bars on cards or notes (no coloured top/left borders) */
+.eyebrow::before { display: none !important; }
+.eyebrow { gap: 0 !important; }
+.use-num, .step .n, .step .num, .guard-item .n, .cap .n, .num, .principle-num {
+  display: inline-grid !important; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  font: 700 13px/1 var(--font-body) !important; letter-spacing: 0 !important;
+  background: var(--color-surface-tint); color: var(--color-primary) !important;
+}
+.guard .guard-item .n { background: rgba(255, 255, 255, .12); color: var(--color-accent-on-dark) !important; }
+.step::before, .checklist > div::before { display: none !important; }
+.step, .checklist > div, .image-note, .photo-note, .setup-note, .note-card, .handoff-label, .plan.featured { border-top-width: 1px !important; border-left-width: 1px !important; border-color: var(--color-border) !important; border-style: solid !important; }
+.plan.featured { border-color: var(--color-primary) !important; border-width: 2px !important; }
+.note-card { background: var(--color-surface) !important; }
+
+/* ---- 12. Section rhythm (strict): light sections alternate white / alt automatically.
+   Excluded: hero, proof strip, the one dark section, team band, CTA band. ---- */
+main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]) { background: var(--color-bg) !important; }
+main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]):nth-of-type(odd) { background: var(--color-bg-alt) !important; }
+.proofbar + section, .hero + section:not(.proofbar) { padding-top: calc(var(--section-y) + 24px); }

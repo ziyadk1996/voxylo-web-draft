@@ -1,0 +1,100 @@
+/* ==========================================================================
+   VOXYLO design tokens
+   Change a value here and it updates across the whole site.
+   Brand colours are taken from the official Voxylo logo kit.
+   ========================================================================== */
+:root {
+  /* ---- Brand palette (logo kit) ---- */
+  --brand-teal: #006a5e;        /* wordmark */
+  --brand-teal-deep: #005b4e;   /* dark backgrounds, hover */
+  --brand-teal-ink: #003d35;    /* darkest surfaces */
+  --brand-lime: #8dbf58;        /* brandmark */
+  --brand-lime-light: #a9d37c;  /* accents on dark backgrounds */
+  --brand-mint: #f3f9eb;        /* logo background */
+
+  /* ---- Semantic colours (use these in components) ---- */
+  --color-bg: #ffffff;              /* page background: white */
+  --color-bg-alt: #f5f8f2;          /* alternate section: barely-there green */
+  --color-surface: #ffffff;
+  --color-surface-tint: #ecf3e4;    /* small tinted chips/notes only */
+  --color-text: #0b2b26;
+  --color-text-muted: #4f625c;
+  --color-text-on-dark: #f3f9eb;
+  --color-text-muted-on-dark: #d3e3dc;
+  --color-accent-text: #4d7a1f;     /* lime as TEXT on light bg (5.1:1) */
+  --color-border: #e1e8dc;
+  --color-border-strong: #c7d3c0;
+  --color-primary: var(--brand-teal);
+  --color-primary-hover: var(--brand-teal-deep);
+  --color-accent: var(--brand-lime);
+  --color-accent-on-dark: #c8e6a4;  /* lime as TEXT on dark/teal (4.75:1+) */
+  --color-dark: #004a40;
+  --color-focus: #8dbf58;
+  --color-selection: #cfe6b3;
+
+  /* ---- Typography ---- */
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: var(--font-body);
+
+  /* Fluid type scale: min size on phones, max size on desktop */
+  --fs-display: clamp(2.125rem, 1.6rem + 2vw, 3rem);     /* 34 → 48px  hero h1 */
+  --fs-h1: clamp(2.125rem, 1.6rem + 2vw, 3rem);          /* 34 → 48px */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);      /* 28 → 40px */
+  --fs-h3: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);        /* 20 → 24px */
+  --fs-h4: 1.125rem;                                      /* 18px */
+  --fs-lead: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);  /* 17 → 19px */
+  --fs-body: 1rem;                                        /* 16px */
+  --fs-sm: .875rem;                                       /* 14px */
+  --fs-xs: .8125rem;                                      /* 13px */
+  --fs-eyebrow: .75rem;                                   /* 12px */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --lh-tight: 1.08;
+  --lh-heading: 1.18;
+  --lh-body: 1.65;
+  --lh-relaxed: 1.8;
+
+  --ls-display: -.035em;
+  --ls-heading: -.02em;
+  --ls-eyebrow: .14em;
+
+  /* ---- Spacing scale (STRICT: padding, margin and gap use only these) ----
+     4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 56 · 64 · 80 · 96 · 120 px */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 120px;
+  --section-y: clamp(64px, 5vw + 32px, 96px);   /* every section's top/bottom padding */
+
+  /* ---- Layout ---- */
+  --max: 1180px;
+  --gutter: 24px;
+  --header-h: 78px;
+  --radius-sm: 8px;    /* chips, inputs, small notes */
+  --radius: 12px;      /* menus, small cards */
+  --radius-lg: 18px;   /* cards, images, panels */
+  --radius-pill: 999px;
+  --shadow: 0 18px 50px rgba(11, 43, 38, .10);
+  --shadow-sm: 0 1px 2px rgba(11, 43, 38, .04), 0 6px 20px rgba(11, 43, 38, .06);
+  --shadow-hover: 0 2px 4px rgba(11, 43, 38, .05), 0 16px 40px rgba(11, 43, 38, .12);
+  --transition: .2s ease;
+
+  /* ---- Legacy names (older page styles still use these) ---- */
+  --paper: var(--color-bg);
+  --paper2: var(--color-bg-alt);
+  --white: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --coral: var(--color-primary);
+  --coral-dark: var(--color-primary-hover);
+  --sage: var(--color-surface-tint);
+  --green: var(--color-primary);
+  --navy: var(--color-dark);
+  --serif: var(--font-heading);
+  --sans: var(--font-body);
+}

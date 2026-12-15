@@ -3,10 +3,396 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=Home.html">
-  <title>VOXYLO</title>
+  <title>VOXYLO | Human-like AI Voice & Chat for Customer Conversations</title>
+  <meta name="description" content="VOXYLO brings AI voice and website chat together: a human-like assistant that understands your business and connects to the tools you already use.">
+  <meta name="robots" content="index,follow">
+<!-- site:seo -->
+<link rel="canonical" href="https://voxylo.cloud/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VOXYLO">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="VOXYLO">
+<meta property="og:description" content="VOXYLO brings AI voice and website chat together: a human-like assistant that understands your business and connects to the tools you already use.">
+<meta property="og:url" content="https://voxylo.cloud/">
+<meta property="og:image:alt" content="VOXYLO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VOXYLO">
+<meta name="twitter:description" content="VOXYLO brings AI voice and website chat together: a human-like assistant that understands your business and connects to the tools you already use.">
+<meta name="twitter:image" content="https://voxylo.cloud/assets/brand/og-default.png">
+<!-- /site:seo -->
+  <!-- site:head standalone -->
+<link rel="preload" href="./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/header.css">
+<link rel="stylesheet" href="./assets/css/footer.css">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
+<script src="./assets/js/main.js" defer></script>
+<!-- /site:head -->
+<style>
+/* Page-specific styles. Shared styles live in assets/css/ */
+.proofbar{background:var(--paper2);padding:20px 0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+button,input,textarea,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+::selection{background:#cfe6b3;color:var(--ink)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--coral-dark);display:flex;align-items:center;gap:8px}
+.serif{font-family:var(--font-heading);font-weight:700;letter-spacing:-.025em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--ink);padding:12px 20px;min-height:50px;border-radius:var(--radius-pill);background:var(--ink);color:white;font-weight:600;font-size:13px;transition:.2s ease;cursor:pointer}
+.btn.light{background:transparent;color:var(--ink)}
+.btn.light:hover{background:var(--ink);color:white}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:white}
+.text-link{font-size:13px;font-weight:700;border-bottom:1px solid var(--coral);padding-bottom:4px}
+.text-link:hover{color:var(--coral-dark)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:.08em;font-weight:700}
+.brand-mark{width:28px;height:28px;border:2px solid var(--coral);border-radius:50%;display:grid;place-items:center;position:relative}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:12px;font-weight:600;color:#1d3d37}
+.navlinks>a,.navdrop>button{transition:color .2s}
+.navlinks>a:hover,.navdrop>button:hover{color:var(--coral-dark)}
+.navdrop{position:relative}
+.navdrop>button{border:0;background:none;color:inherit;font-weight:600;font-size:12px;cursor:pointer;padding:12px 0}
+.drop-panel{display:none;position:absolute;top:100%;left:-18px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;min-width:220px;border-radius:var(--radius-sm)}
+.navdrop.open .drop-panel{display:grid;gap:8px}
+.drop-panel a{font-size:12px;color:var(--muted)}
+.drop-panel a:hover{color:var(--coral-dark)}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.nav-actions .btn{min-height:42px;padding:8px 16px;font-size:12px}
+.mobile-toggle{display:none;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
+.hero{padding:80px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:64px;align-items:center}
+.hero-copy{padding:12px 0}
+.hero h1{font-size:var(--fs-display);line-height:1.02;margin:20px 0 20px;max-width:650px}
+.hero h1 em{color:var(--coral);font-style:normal}
+.hero-lede{font-size:17px;line-height:1.8;color:#5a726c;max-width:540px;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.micro-proof{display:flex;align-items:center;gap:12px;margin-top:24px;color:var(--muted);font-size:12px}
+.avatar-stack{display:flex;padding-left:4px}
+.avatar-stack img{width:29px;height:29px;border-radius:50%;object-fit:cover;border:2px solid var(--paper);margin-left:-4px}
+.hero-visual{position:relative;min-height:570px}
+.hero-photo{height:530px;width:82%;margin-left:auto;object-fit:cover;object-position:center;border-radius:46% 46% 4px 4px}
+.photo-note{position:absolute;left:0;bottom:32px;background:var(--white);padding:16px 20px;width:240px;box-shadow:var(--shadow);border-left:3px solid var(--coral);border-radius:var(--radius-lg)}
+.photo-note strong{font-family:var(--font-heading);font-weight:700;font-size:20px;display:block;line-height:1.2}
+.photo-note span{font-size:12px;color:var(--muted);display:block;margin-top:8px}
+.call-card{position:absolute;right:-5px;top:65px;width:230px;background:var(--white);padding:16px;box-shadow:var(--shadow);border-radius:var(--radius-sm)}
+.call-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.call-dot{width:8px;height:8px;border-radius:50%;background:#8dbf58}
+.call-card p{font-size:12px;color:#5d6f6a;margin:12px 0 0;line-height:1.55}
+.call-card small{font-size:12px;color:var(--color-text-muted);display:block;margin-top:12px}
+.proof-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.proof-label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);max-width:160px}
+.proof-item{font-family:var(--font-heading);font-weight:700;font-size:18px;color:var(--color-text-muted);white-space:nowrap}
+.proof-item b{font-family:var(--font-body);font-size:12px;letter-spacing:.04em;color:var(--ink)}
+section{scroll-margin-top:96px}
+.section{padding:96px 0}
+.section-head{max-width:690px;margin-bottom:48px}
+.section-head h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.section-head p{color:var(--muted);font-size:15px;max-width:590px;line-height:1.8}
+.experience{background:var(--white)}
+.experience-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.experience-photo{height:590px;position:relative}
+.experience-photo img{height:100%;width:100%;object-fit:cover;border-radius:var(--radius-sm)}
+.caption-card{position:absolute;right:-35px;bottom:35px;background:var(--sage);padding:20px 24px;width:220px;border-radius:var(--radius-lg)}
+.caption-card .serif{font-size:25px;line-height:1.15}
+.caption-card p{font-size:12px;color:#40776e;margin:8px 0 0}
+.experience-copy h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.experience-copy>p{color:var(--muted);font-size:14px;line-height:1.9}
+.principles{margin-top:32px;border-top:1px solid var(--line)}
+.principle{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.principle-num{font-family:var(--font-heading);font-weight:700;font-size:20px;color:var(--coral)}
+.principle strong{font-size:13px;display:block}
+.principle p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.products{background:var(--paper)}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.product-card{background:var(--white);padding:0;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;min-height:360px;overflow:hidden;border-radius:var(--radius-lg)}
+.product-card img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.product-info{padding:32px 24px;display:flex;flex-direction:column;align-items:flex-start}
+.product-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-dark);font-weight:700}
+.product-info h3{font-family:var(--font-heading);font-weight:700;font-size:30px;line-height:1.1;margin:12px 0}
+.product-info p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 20px}
+.product-info .text-link{margin-top:auto}
+.product-card:nth-child(2){direction:rtl}
+.product-card:nth-child(2) .product-info{direction:ltr}
+.conversation{background:var(--navy);color:#f3f9eb}
+.conversation .section-head p{color:var(--color-text-muted-on-dark)}
+.conversation .eyebrow{color:var(--color-accent-on-dark)}
+.conversation-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+.conversation h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.conversation-copy>p{color:var(--color-text-muted-on-dark);font-size:14px;line-height:1.85}
+.conversation-points{display:grid;gap:12px;margin-top:24px}
+.conversation-points div{display:flex;gap:12px;font-size:12px;color:#e2ebda}
+.conversation-points span{color:var(--color-accent-on-dark)}
+.demo-panel{background:#f5f9f1;color:var(--ink);padding:24px;border-radius:var(--radius-sm);box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.demo-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.demo-status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:8px}
+.demo-status:before{content:'';width:7px;height:7px;background:#8dbf58;border-radius:50%}
+.chat-thread{padding:20px 0;display:grid;gap:12px;min-height:235px}
+.bubble{max-width:80%;padding:12px 12px;font-size:12px;line-height:1.6;border-radius:var(--radius-sm)}
+.bubble.customer{background:#e3eadc;margin-left:auto}
+.bubble.voxylo{background:#e3ecdc}
+.bubble small{display:block;font-size:12px;color:var(--color-text-muted);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.demo-choices{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.demo-choices button{background:transparent;border:1px solid #bcd1aa;color:var(--ink);padding:8px 12px;font-size:12px;border-radius:2px;cursor:pointer}
+.demo-choices button:hover{background:var(--sage);border-color:var(--green)}
+.demo-foot{font-size:12px;color:var(--color-text-muted);margin-top:12px}
+.setup{background:var(--white)}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.setup-photo{height:540px;position:relative}
+.setup-photo img{width:100%;height:100%;object-fit:cover}
+.setup-note{position:absolute;left:-25px;bottom:24px;background:var(--paper);padding:16px 20px;max-width:220px;box-shadow:var(--shadow);border-radius:var(--radius-lg)}
+.setup-note strong{font-family:var(--font-heading);font-weight:700;font-size:23px;line-height:1.1}
+.setup-note span{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.setup-copy h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.setup-copy>p{font-size:14px;color:var(--muted);line-height:1.8}
+.setup-steps{margin:24px 0;display:grid;gap:0}
+.setup-step{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.setup-step:last-child{border-bottom:1px solid var(--line)}
+.setup-step-num{width:29px;height:29px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font-family:var(--font-heading);font-weight:700;font-size:16px}
+.setup-step strong{font-size:15px}
+.setup-step p{font-size:14px;color:var(--muted);margin:2px 0 0}
+.url-demo{background:var(--paper);padding:16px;margin-top:16px}
+.url-demo label{font-size:12px;font-weight:700;display:block;margin-bottom:8px}
+.url-row{display:flex;gap:8px}
+.url-row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--white);padding:12px;font-size:12px;outline:none;border-radius:var(--radius-lg)}
+.url-row input:focus{border-color:var(--coral)}
+.url-row button{border:0;background:var(--coral);color:white;padding:0 16px;font-size:12px;font-weight:700;cursor:pointer}
+.url-result{display:none;margin-top:12px;font-size:12px;color:var(--green);line-height:1.6}
+.url-result.show{display:block}
+.url-result strong{display:block;color:var(--ink)}
+.integrations{background:var(--paper2)}
+.integration-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.integration-grid h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.integration-grid p{font-size:14px;color:var(--muted);line-height:1.85}
+.integration-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.integration{background:var(--white);border:1px solid #dbe4d1;min-height:98px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#415a54}
+.integration-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ecf1e7;color:var(--coral-dark);font-family:var(--font-heading);font-weight:700;font-size:15px}
+.integration small{font-size:12px;color:var(--muted);font-weight:400}
+.industries{background:var(--white)}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.industry{position:relative;min-height:260px;overflow:hidden;color:white}
+.industry img{width:100%;height:260px;object-fit:cover;transition:transform .5s}
+.industry:hover img{transform:scale(1.04)}
+.industry:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,40,35,.92) 0%,rgba(6,40,35,.75) 35%,rgba(6,40,35,0) 75%)}
+.industry-label{position:absolute;z-index:1;left:20px;bottom:18px}
+.industry-label span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--color-accent-on-dark)}
+.industry-label strong{font-family:var(--font-heading);font-weight:700;font-size:26px}
+.industry-label small{display:block;font-size:12px;color:#e1ebd9;margin-top:4px}
+.people{background:var(--sage);padding:96px 0}
+.people-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.people-photo{height:440px}
+.people-photo img{width:100%;height:100%;object-fit:cover}
+.people-copy h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.people-copy p{font-size:14px;color:var(--color-text-muted);line-height:1.85}
+.support-signoff{display:flex;align-items:center;gap:12px;margin-top:24px}
+.support-signoff img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.support-signoff strong{display:block;font-size:12px}
+.support-signoff span{display:block;font-size:12px;color:var(--color-text-muted)}
+.faq{background:var(--paper)}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:80px}
+.faq-title h2{font-size:var(--fs-h2);line-height:1.08;margin:16px 0}
+.faq-title p{font-size:13px;color:var(--muted);line-height:1.8}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;padding:20px 0;text-align:left;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer}
+.faq-q span:last-child{font-size:20px;color:var(--coral);font-weight:400}
+.faq-a{display:none;padding:0 32px 20px 0;color:var(--muted);font-size:12px;line-height:1.8;max-width:650px}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.final-cta{background:var(--coral);color:white;padding:80px 0}
+.final-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.final-inner h2{font-family:var(--font-heading);font-weight:700;font-size:var(--fs-h2);line-height:1.08;margin:0;max-width:650px}
+.final-inner p{font-size:12px;color:#eff7e5;margin:12px 0 0}
+.final-inner .btn{background:var(--ink);border-color:var(--ink);white-space:nowrap}
+.final-inner .btn:hover{background:#ffffff;color:var(--ink);border-color:#ffffff}
+footer{background:var(--navy);color:#eff6e8;padding:56px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px}
+.footer-brand p{font-size:12px;color:#c3cfcc;max-width:270px;line-height:1.8}
+.footer-col strong{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--color-accent-on-dark);display:block;margin-bottom:16px}
+.footer-col a{display:block;font-size:12px;color:#d0d8d6;margin:8px 0}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding-top:16px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--color-text-muted)}
+.footer-bottom a{color:#e2e8e6}
+.chat-launch{position:fixed;right:24px;bottom:22px;z-index:40;background:var(--coral);color:white;border:0;border-radius:30px;padding:12px 16px;box-shadow:0 8px 28px rgba(6,40,35,.2);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chat-launch i{width:8px;height:8px;background:#ffffff;border-radius:50%;display:inline-block}
+.chat-window{position:fixed;right:24px;bottom:82px;width:min(350px,calc(100vw - 32px));background:var(--white);z-index:40;box-shadow:0 18px 60px rgba(6,40,35,.25);border:1px solid var(--line);display:none}
+.chat-window.open{display:block}
+.chat-window-head{background:var(--navy);color:white;padding:16px 16px;display:flex;justify-content:space-between;align-items:center}
+.chat-window-head strong{font-size:12px}
+.chat-window-head small{display:block;font-size:12px;color:#c5d0cd;margin-top:2px}
+.chat-window-head button{background:none;border:0;color:white;font-size:20px;cursor:pointer}
+.chat-window-body{padding:16px;min-height:210px;max-height:300px;overflow:auto;display:grid;align-content:start;gap:8px}
+.chat-msg{font-size:12px;padding:8px 12px;background:var(--paper2);max-width:88%;line-height:1.6}
+.chat-msg.user{margin-left:auto;background:var(--sage)}
+.chat-window-form{display:flex;border-top:1px solid var(--line)}
+.chat-window-form input{flex:1;min-width:0;border:0;background:white;padding:12px;font-size:12px;outline:none}
+.chat-window-form button{border:0;background:var(--coral);color:white;padding:0 16px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(6,40,35,.6);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-card{background:var(--paper);width:min(520px,100%);padding:32px;position:relative;box-shadow:var(--shadow);border-radius:var(--radius-lg)}
+.modal-close{position:absolute;right:15px;top:12px;background:none;border:0;font-size:24px;cursor:pointer}
+.modal-card h2{font-family:var(--font-heading);font-weight:700;font-size:var(--fs-h2);line-height:1.1;margin:8px 0}
+.modal-card>p{font-size:12px;color:var(--muted);margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:grid;gap:4px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:12px;font-weight:700}
+.form-field input,.form-field textarea,.form-field select{border:1px solid var(--line);background:var(--white);padding:12px;font-size:12px;width:100%;outline:none;border-radius:var(--radius-lg)}
+.form-field textarea{min-height:80px;resize:vertical}
+.form-submit{margin-top:16px;width:100%}
+.form-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:980px){.navlinks{gap:16px}.hero-grid{gap:32px}.hero-visual{min-height:480px}.hero-photo{height:455px}.experience-grid,.conversation-grid,.setup-grid,.integration-grid,.faq-grid{gap:40px}.product-card{grid-template-columns:1fr}.product-card img{height:220px;min-height:220px}.product-card:nth-child(2){direction:ltr}.product-info{min-height:255px}.footer-grid{gap:24px}}
+@media(max-width:760px){.wrap{width:min(100% - 34px,var(--max))}.announcement{font-size:12px}.nav{height:68px}.mobile-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:16px 24px 24px;border-bottom:1px solid var(--line);align-items:stretch;gap:0;flex-direction:column;border-radius:var(--radius-lg)}.navlinks.open{display:flex}.navlinks>a,.navdrop>button{padding:12px 0;display:block;text-align:left;width:100%;border-bottom:1px solid var(--line)}.drop-panel{position:static;box-shadow:none;border:0;background:var(--paper2);margin:0;padding:12px 16px}.nav-actions{margin-left:auto}.nav-actions .btn{display:none}.hero{padding:48px 0 48px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero h1{}.hero-lede{font-size:15px}.hero-visual{min-height:430px}.hero-photo{height:410px;width:88%}.call-card{right:0;top:30px;width:190px}.photo-note{bottom:5px;width:205px;padding:12px}.photo-note strong{font-size:18px}.proof-inner{flex-wrap:wrap;justify-content:center}.proof-label{width:100%;text-align:center;max-width:none}.proof-item{font-size:15px}.section{padding:64px 0}.section-head{margin-bottom:32px}.section-head h2{}.experience-grid,.conversation-grid,.setup-grid,.integration-grid,.people-grid,.faq-grid{grid-template-columns:1fr;gap:32px}.experience-photo{height:430px;width:88%}.caption-card{right:-38px;bottom:20px}.experience-copy h2,.conversation h2,.setup-copy h2,.integration-grid h2,.people-copy h2,.faq-title h2{}.product-grid{grid-template-columns:1fr}.product-card{grid-template-columns:1fr 1fr;min-height:280px}.product-card img{height:100%;min-height:280px}.product-info{min-height:280px;padding:20px 16px}.product-info h3{font-size:25px}.conversation-grid{gap:32px}.demo-panel{padding:16px}.setup-photo{height:390px;width:90%;margin-left:auto}.setup-note{left:-22px}.integration-grid{gap:24px}.industry-grid{grid-template-columns:1fr 1fr}.industry,.industry img{min-height:220px;height:220px}.industry-label{left:13px;bottom:13px}.industry-label strong{font-size:22px}.people-photo{height:350px}.final-inner{display:block}.final-inner h2{}.final-inner .btn{margin-top:24px}.footer-grid{grid-template-columns:1fr 1fr;gap:24px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column}.chat-launch{right:14px;bottom:14px}.chat-window{right:14px;bottom:72px}}
+@media(max-width:430px){.hero h1{}.hero-visual{min-height:365px}.hero-photo{height:350px}.call-card{width:170px;padding:12px}.product-card{grid-template-columns:1fr}.product-card img{height:210px;min-height:210px}.product-info{min-height:245px}.industry-grid{grid-template-columns:1fr}.industry,.industry img{height:250px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VOXYLO","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI-powered voice and website chat for human-like customer conversations, business knowledge and connected workflows.","publisher":{"@type":"Organization","name":"Kiyado Innovations LLP","url":"https://kiyado.com/"}}
+  </script>
+<!-- site:late -->
+<link rel="stylesheet" href="./assets/css/global.css">
+<!-- /site:late -->
 </head>
 <body>
-  <p><a href="./Home.html">Continue to VOXYLO</a></p>
+  <div class="announcement">A more thoughtful way to answer every customer. <a href="#how-it-works">See how it works →</a></div>
+  <!-- site:header -->
+<header class="vx-header" role="banner"><div class="vx-nav">
+ <a class="vx-brand" href="./" aria-label="VOXYLO home"><img src="./assets/brand/voxylo-logo.webp" alt="VOXYLO" width="320" height="97"></a>
+ <nav class="vx-links" id="vxLinks" aria-label="Main navigation">
+  <div class="vx-drop"><button type="button" aria-expanded="false">Products <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">For phone calls</span><a href="./products/ai-receptionist/">AI Voice Receptionist</a><a href="./solutions/small-business/ai-receptionist/">For small business</a><a href="./industries/healthcare/dental-answering-service/">Dental answering service</a><a href="./industries/healthcare/medical-answering-service/">Medical answering service</a></div><div class="vx-col"><span class="vx-head">For your website</span><a href="./products/ai-chatbot/">Website AI Chat</a><a href="./solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="./resources/add-ai-chatbot-to-website/">Add it to your site</a></div><div class="vx-col"><span class="vx-head">Platform</span><a href="./#how-it-works">How VOXYLO works</a><a href="./integrations/">Integrations</a></div></div><aside class="vx-feature"><span class="vx-kicker">See it live</span><b>Hear VOXYLO answer your calls</b><p>A 20-minute walkthrough using your own website and FAQs.</p><a class="vx-feature-btn" href="./contact/#message">Book a demo <span aria-hidden="true">→</span></a></aside></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Solutions <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">By business size</span><a href="./solutions/small-business/">Small business</a><a href="./solutions/small-business/ai-receptionist/">AI receptionist for small business</a><a href="./solutions/enterprise/">Enterprise</a></div><div class="vx-col"><span class="vx-head">By goal</span><a href="./solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="./products/ai-receptionist/">AI phone receptionist</a><a href="./products/ai-chatbot/">Website AI chat</a></div><div class="vx-col"><span class="vx-head">By team</span><a href="./solutions/saas/">SaaS companies</a><a href="./industries/">Industry teams</a></div></div><aside class="vx-feature"><span class="vx-kicker">Not sure where to start?</span><b>Tell us how customers reach you</b><p>We’ll suggest the right setup for your team.</p><a class="vx-feature-btn" href="./contact/">Talk to our team <span aria-hidden="true">→</span></a></aside></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Industries <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">Healthcare</span><a href="./industries/healthcare/">Healthcare overview</a><a href="./industries/healthcare/clinics/">Medical clinics</a><a href="./industries/healthcare/dental/">Dental offices</a></div><div class="vx-col"><span class="vx-head">Travel &amp; property</span><a href="./industries/travel/">Travel</a><a href="./industries/travel/hotels/">Hotels</a><a href="./industries/travel/tour-operators/">Tour operators</a><a href="./industries/real-estate/">Real estate</a><a href="./industries/real-estate/property-management/">Property management</a></div><div class="vx-col"><span class="vx-head">Finance &amp; legal</span><a href="./industries/insurance/">Insurance</a><a href="./industries/insurance/use-cases/">Insurance use cases</a><a href="./industries/financial-services/">Financial services</a><a href="./industries/legal/">Legal</a></div><div class="vx-col"><span class="vx-head">Commerce &amp; services</span><a href="./industries/ecommerce/">E-commerce</a><a href="./industries/home-services/">Home services</a><a href="./industries/education/">Education</a><a href="./industries/automotive/">Automotive</a><a href="./industries/manufacturing/">Manufacturing</a></div></div><aside class="vx-feature"><span class="vx-kicker">11 industries</span><b>Built for how your customers talk</b><p>Each page shows the calls it handles and a sample chat.</p><a class="vx-feature-btn" href="./industries/">All industries <span aria-hidden="true">→</span></a></aside></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Integrations <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">Websites &amp; stores</span><a href="./integrations/wordpress/">WordPress</a><a href="./integrations/shopify/">Shopify</a><a href="./integrations/woocommerce/">WooCommerce</a></div><div class="vx-col"><span class="vx-head">Google Workspace</span><a href="./integrations/google-calendar/">Google Calendar</a><a href="./integrations/google-drive/">Google Drive</a><a href="./integrations/google-sheets/">Google Sheets</a></div><div class="vx-col"><span class="vx-head">CRM, ERP &amp; payments</span><a href="./integrations/hubspot/">HubSpot</a><a href="./integrations/sap/">SAP</a><a href="./integrations/stripe/">Stripe</a></div><div class="vx-col"><span class="vx-head">Dental software</span><a href="./integrations/dentrix/">Dentrix</a><a href="./integrations/open-dental/">Open Dental</a></div><div class="vx-col"><span class="vx-head">Messaging</span><a href="./integrations/whatsapp/">WhatsApp</a></div><div class="vx-col"><span class="vx-head">For developers</span><a href="./integrations/rest-api/">REST API</a><a href="./integrations/mcp/">MCP servers</a></div></div><aside class="vx-feature"><span class="vx-kicker">Connect your stack</span><b>Works with the tools you already use</b><p>Bookings, leads and orders land where your team works.</p><a class="vx-feature-btn" href="./integrations/">All integrations <span aria-hidden="true">→</span></a></aside></div></div></div>
+  <div class="vx-drop"><button type="button" aria-expanded="false">Resources <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">Guides</span><a href="./resources/add-ai-chatbot-to-website/">Add an AI chatbot to your website</a><a href="./#how-it-works">How VOXYLO works</a></div><div class="vx-col"><span class="vx-head">Company</span><a href="./contact/">Contact us</a><a href="./contact/#message">Book a demo</a></div><div class="vx-col"><span class="vx-head">Policies</span><a href="./privacy/">Privacy policy</a><a href="./terms/">Terms of service</a><a href="./cookies/">Cookie policy</a></div></div><aside class="vx-feature"><span class="vx-kicker">Talk to a person</span><b>Questions before you start?</b><p>A real person on our team reads every message.</p><a class="vx-feature-btn" href="./contact/#message">Send a message <span aria-hidden="true">→</span></a></aside></div></div></div>
+  <a class="vx-top" href="./contact/">Contact</a>
+  <a class="vx-btn vx-menu-cta" href="./contact/">Talk to our team <span aria-hidden="true">↗</span></a>
+ </nav>
+ <div class="vx-actions"><a class="vx-btn" href="./contact/">Talk to our team <span aria-hidden="true">↗</span></a><button class="vx-toggle" id="vxToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="vxLinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<a class="vx-mobile-cta" href="./contact/">Talk to our team <span aria-hidden="true">↗</span></a>
+<!-- /site:header -->
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Technology that feels more human</div>
+          <h1>Good conversations make <em>good business.</em></h1>
+          <p class="hero-lede">Give every customer the kind of attention they would expect from your best team member. VOXYLO answers through voice and chat, understands your business and helps get things done.</p>
+          <div class="hero-actions"><button class="btn coral" data-open-demo>Let's talk about your business <span>↗</span></button><a class="btn light" href="#experience">See what makes us different</a></div>
+          <div class="micro-proof"><div class="avatar-stack"><img width="90" height="90" loading="lazy" src="./assets/img/home/customer-support-team-member-90.webp" alt="Customer support team member"><img width="90" height="90" loading="lazy" src="./assets/img/home/business-professional-90.webp" alt="Business professional"><img width="90" height="90" loading="lazy" src="./assets/img/home/business-professional-90.webp" alt="Business professional"></div><span>Built by people. Supported by people.<br>Ready to help your team.</span></div>
+        </div>
+        <div class="hero-visual">
+          <img width="1100" height="1300" class="hero-photo" src="./assets/img/home/colleagues-working-together-and-helping--1100.webp" alt="Colleagues working together and helping customers in a bright office">
+          <div class="call-card"><div class="call-head"><span class="call-dot"></span> A better first hello</div><p>“Thanks for calling. I can help with that. Just so I get it right, are you looking to book a new appointment or change an existing one?”</p><small>A conversation that listens before it answers.</small></div>
+          <div class="photo-note"><strong>People first.<br>Helpful by design.</strong><span>Thoughtful technology, with a real team behind it.</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="proofbar"><div class="wrap proof-inner proof"><div class="proof-label">One helpful experience, across the places customers reach you</div><div class="proof-item"><b>VOICE</b> &nbsp; On the phone</div><div class="proof-item"><b>CHAT</b> &nbsp; On your website</div><div class="proof-item"><b>CONNECTIONS</b> &nbsp; In your tools</div></div></div>
+
+    <section class="section experience" id="experience">
+      <div class="wrap experience-grid">
+        <div class="experience-photo"><img width="1000" height="1200" loading="lazy" src="./assets/img/home/a-team-sharing-ideas-around-a-meeting-ta-1000.webp" alt="A team sharing ideas around a meeting table"><div class="caption-card"><div class="serif">It should feel like someone is listening.</div><p>Not like you are trying to get past a menu.</p></div></div>
+        <div class="experience-copy"><div class="eyebrow">The experience matters</div><h2>Customers don't want to talk to a system. They want to be helped.</h2><p>We've all had that call. You explain the problem, repeat yourself, press another number and still don't get an answer. We believe customer conversations should be different.</p><p>VOXYLO is designed to understand what someone means, ask a useful follow-up when it needs to, and take the next step within the rules you set.</p>
+          <div class="principles"><div class="principle"><div class="principle-num">01</div><div><strong>Listen to the whole question</strong><p>Understand the customer's intent, not just a matching phrase.</p></div></div><div class="principle"><div class="principle-num">02</div><div><strong>Be clear when something is unclear</strong><p>Ask a natural follow-up instead of guessing or sending people in circles.</p></div></div><div class="principle"><div class="principle-num">03</div><div><strong>Bring a person in when it matters</strong><p>Your team stays part of the experience, especially when a human touch is needed.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="products">
+      <div class="wrap"><div class="section-head reveal center"><div class="eyebrow">Two ways to be there</div><h2>One thoughtful experience.<br><em class="serif">Wherever customers find you.</em></h2><p>Some customers prefer to call. Others would rather type a quick question. VOXYLO helps your business be ready for both.</p></div>
+        <div class="product-grid">
+          <article class="product-card" id="voice"><img width="900" height="1000" loading="lazy" src="./assets/img/home/customer-support-professional-wearing-a--900.webp" alt="Customer support professional wearing a headset at work"><div class="product-info"><div class="product-kicker">For incoming calls</div><h3>AI Voice Receptionist</h3><p>A welcoming first point of contact that answers calls, handles common questions, helps with bookings and brings in your team when needed.</p><a class="text-link" href="./products/ai-receptionist/">Explore voice conversations ↗</a></div></article>
+          <article class="product-card" id="chat"><img width="900" height="1000" loading="lazy" src="./assets/img/home/colleagues-collaborating-at-a-desk-with--900.webp" alt="Colleagues collaborating at a desk with a laptop"><div class="product-info"><div class="product-kicker">For your website</div><h3>Website AI Chat</h3><p>Give website visitors helpful answers based on your business information, and guide them towards the next step.</p><a class="text-link" href="./products/ai-chatbot/">See how website setup works ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conversation" id="how-it-works">
+      <div class="wrap conversation-grid"><div class="conversation-copy"><div class="eyebrow">A conversation, not a script</div><h2>The right answer starts with understanding.</h2><p>Not every customer asks a question in the same way. VOXYLO can clarify what they mean, use the information and permissions you provide, and move the conversation forward.</p><div class="conversation-points"><div><span>✓</span> Answers from your approved business knowledge</div><div><span>✓</span> Asks follow-up questions when it needs context</div><div><span>✓</span> Follows your business rules and escalation paths</div><div><span>✓</span> Can connect to systems to complete supported tasks</div></div></div>
+        <div class="demo-panel"><div class="demo-top"><span>A sample customer conversation</span><span class="demo-status">Example</span></div><div class="chat-thread" id="conversationThread"><div class="bubble customer"><small>Customer</small>Hi, I need to change my appointment. Is that possible?</div><div class="bubble voxylo"><small>VOXYLO</small>Of course. I can help. Is this for an appointment you already have, or would you like to make a new one?</div><div class="bubble customer"><small>Customer</small>It's an existing appointment for Thursday.</div><div class="bubble voxylo"><small>VOXYLO</small>Thanks. I can check the available options. Would you prefer a morning or afternoon appointment?</div></div><div class="demo-choices"><button data-demo-choice="Show me how it works for a new booking">New booking</button><button data-demo-choice="What happens if the assistant is unsure?">If it is unsure</button><button data-demo-choice="Can a person take over the conversation?">Speak to a person</button></div><div class="demo-foot">Illustrative conversation. Actual actions depend on your setup, connected systems and business rules.</div></div>
+      </div>
+    </section>
+
+    <section class="section setup" id="try-it">
+      <div class="wrap setup-grid"><div class="setup-photo"><img width="1000" height="1200" loading="lazy" src="./assets/img/home/small-business-owners-reviewing-their-we-1000.webp" alt="Small business owners reviewing their website and plans together"><div class="setup-note"><strong>Start with what you already have.</strong><span>Your website is a useful first source of business information.</span></div></div>
+        <div class="setup-copy"><div class="eyebrow">A simpler way to get started</div><h2>Your website can be the first step.</h2><p>You don't have to begin with a blank knowledge base. Share your website and VOXYLO can use its content to prepare an initial understanding of your business. You review it, add what is missing and decide how your assistant should work.</p>
+          <div class="setup-steps reveal"><div class="setup-step"><div class="setup-step-num">1</div><div><strong>Share your website</strong><p>Start with the information you already make public.</p></div></div><div class="setup-step"><div class="setup-step-num">2</div><div><strong>Review your business knowledge</strong><p>Check answers, add details and set the boundaries.</p></div></div><div class="setup-step"><div class="setup-step-num">3</div><div><strong>Choose voice, chat or both</strong><p>Set up the customer experience that fits your business.</p></div></div><div class="setup-step"><div class="setup-step-num">4</div><div><strong>Connect the tools you need</strong><p>Use available integrations or arrange a custom connection.</p></div></div></div>
+          <div class="url-demo"><label for="websiteUrl">Try the setup journey</label><div class="url-row"><input id="websiteUrl" type="url" placeholder="https://yourbusiness.com" autocomplete="url"><button id="scanButton" type="button">Preview setup →</button></div><div class="url-result" id="urlResult"><strong>You're ready for the next step.</strong>This prototype shows the onboarding flow only. A live website scan and knowledge preparation will be connected to the VOXYLO product.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section integrations" id="integrations"><div class="wrap integration-grid"><div><div class="eyebrow">Fits into your business</div><h2>Keep the tools your team already knows.</h2><p>VOXYLO is designed to work alongside your existing business systems. Connect the information and workflows your assistant needs, whether that's a CRM, ERP, booking tool or another business application.</p><p>Standard connections and custom integrations depend on the systems involved. We'll help you work out the simplest route.</p><a class="text-link" href="./integrations/">See all integrations ↗</a></div>
+        <div class="integration-list reveal"><div class="integration"><span class="integration-icon">C</span>CRM systems<small>Customer records</small></div><div class="integration"><span class="integration-icon">E</span>ERP systems<small>Business operations</small></div><div class="integration"><span class="integration-icon">B</span>Booking tools<small>Appointments</small></div><div class="integration"><span class="integration-icon">P</span>Payments<small>Transactions</small></div><div class="integration"><span class="integration-icon">W</span>Websites & stores<small>Business content</small></div><div class="integration"><span class="integration-icon">+</span>Your systems<small>API connections</small></div></div>
+      </div></section>
+
+    <section class="section industries" id="industries"><div class="wrap"><div class="section-head reveal center"><div class="eyebrow">Made for real working days</div><h2>Different businesses.<br><em class="serif">Different conversations.</em></h2><p>From the first clinic enquiry to a hotel booking or a property question, the experience should make sense for the people calling and the team answering.</p></div>
+      <div class="industry-grid">
+        <a class="industry" href="./industries/healthcare/"><img width="800" height="600" loading="lazy" src="./assets/img/home/healthcare-professional-speaking-with-a--800.webp" alt="Healthcare professional speaking with a patient"><span class="industry-label"><span>Care & appointments</span><strong>Healthcare</strong><small>Clinics · Dental · Patient enquiries</small></span></a>
+        <a class="industry" href="./industries/travel/"><img width="800" height="600" loading="lazy" src="./assets/img/home/welcoming-hotel-reception-area-800.webp" alt="Welcoming hotel reception area"><span class="industry-label"><span>Guest experience</span><strong>Travel & hotels</strong><small>Hotels · Tour operators · Bookings</small></span></a>
+        <a class="industry" href="./industries/real-estate/"><img width="800" height="600" loading="lazy" src="./assets/img/home/a-real-estate-professional-discussing-a--800.webp" alt="A real estate professional discussing a property"><span class="industry-label"><span>Enquiries that matter</span><strong>Real estate</strong><small>Property · Viewing requests</small></span></a>
+        <a class="industry" href="./industries/insurance/"><img width="800" height="600" loading="lazy" src="./assets/img/home/professionals-discussing-documents-at-a--800.webp" alt="Professionals discussing documents at a desk"><span class="industry-label"><span>Clear next steps</span><strong>Insurance</strong><small>Policy questions · Service requests</small></span></a>
+        <a class="industry" href="./industries/education/"><img width="800" height="600" loading="lazy" src="./assets/img/home/students-talking-together-on-a-campus-800.webp" alt="Students talking together on a campus"><span class="industry-label"><span>Student support</span><strong>Education</strong><small>Admissions · Course enquiries</small></span></a>
+        <a class="industry" href="./industries/manufacturing/"><img width="800" height="600" loading="lazy" src="./assets/img/home/engineer-working-on-equipment-in-a-manuf-800.webp" alt="Engineer working on equipment in a manufacturing environment"><span class="industry-label"><span>Business operations</span><strong>Manufacturing</strong><small>Dealer · Product · Service enquiries</small></span></a>
+      </div>
+    </div></section>
+
+    <section class="people"><div class="wrap people-grid"><div class="people-photo"><img width="1100" height="900" loading="lazy" src="./assets/img/home/a-diverse-team-working-together-in-a-bri-1100.webp" alt="A diverse team working together in a bright office"></div><div class="people-copy"><div class="eyebrow">A real team behind the product</div><h2>Technology does the work. People take responsibility.</h2><p>VOXYLO is built by a team that cares about what happens after a customer gets in touch. We help you think through the conversations, prepare the right information and shape the experience around the way your business works.</p><p>And when you need help, you can talk to the people building and supporting the product. No need to figure everything out on your own.</p><div class="support-signoff"><img width="120" height="120" loading="lazy" src="./assets/img/home/member-of-the-voxylo-team-120.webp" alt="Member of the VOXYLO team"><div><strong>People behind VOXYLO</strong><span>A Kiyado Labs product · Kiyado Innovations LLP</span></div></div></div></div></section>
+
+    <section class="section faq" id="faq"><div class="wrap faq-grid"><div class="faq-title"><div class="eyebrow">A few good questions</div><h2>Before we get started.</h2><p>It's reasonable to want to know how this will work for your customers and your team. Here are a few useful starting points.</p><button class="btn light" data-open-demo>Ask us directly ↗</button></div><div class="faq-list">
+      <div class="faq-item open"><button class="faq-q" aria-expanded="true"><span>Will customers know they are speaking to AI?</span><span>+</span></button><div class="faq-a">VOXYLO is designed to make conversations natural, clear and helpful. We recommend being transparent that customers are interacting with an AI assistant, while making sure they can reach a person when the situation calls for it.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>What happens if VOXYLO doesn't know the answer?</span><span>+</span></button><div class="faq-a">It should not invent an answer. You can set rules for it to ask a clarifying question, explain that it doesn't have the information, or pass the conversation to your team.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Do I need a developer to get started?</span><span>+</span></button><div class="faq-a">A standard website assistant is intended to be straightforward to configure. Connecting custom systems or setting up more advanced workflows may require technical support, and our team can help you plan that.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can I connect VOXYLO to my CRM or ERP?</span><span>+</span></button><div class="faq-a">Yes, integrations are part of the product direction. The exact approach depends on your software, its available connection methods and the actions you want the assistant to perform. We'll confirm compatibility before promising a connection.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can a human take over a conversation?</span><span>+</span></button><div class="faq-a">Human handoff is an important part of the experience. Your escalation rules can define when a member of your team should step in and how the conversation should be passed across.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can I use only voice or only website chat?</span><span>+</span></button><div class="faq-a">The homepage presents voice and chat as complementary capabilities. You can discuss the best starting point for your business with our team.</div></div>
+    </div></div></section>
+
+    <section class="cta-band" id="contact"><div class="wrap"><div class="cta-card reveal"><div class="cta-copy"><h2>Let's make the next customer conversation a better one.</h2><p>Tell us a little about your business. We'll help you find a practical place to start.</p></div><div class="cta-actions"><button class="btn" data-open-demo>Talk to a real person <span>↗</span></button></div></div></div></section>
+  </main>
+  <!-- site:footer -->
+<footer class="site-footer" role="contentinfo"><div class="wrap">
+ <div class="footer-grid">
+  <div class="footer-brand">
+   <a href="./" aria-label="Voxylo home"><img src="./assets/brand/voxylo-logo-white.webp" alt="Voxylo" width="320" height="97" loading="lazy"></a>
+   <p>Human-like customer conversations across voice and chat, with a real team behind the technology.</p>
+   <p>A Kiyado Labs product by Kiyado Innovations LLP · Kozhikode, India</p>
+  </div>
+  <nav class="footer-col" aria-labelledby="ft-products"><h2 id="ft-products">Products</h2><a href="./products/ai-receptionist/">AI Voice Receptionist</a><a href="./products/ai-chatbot/">Website AI Chat</a><a href="./solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="./integrations/">Integrations</a><a href="./#how-it-works">How it works</a></nav>
+  <nav class="footer-col" aria-labelledby="ft-solutions"><h2 id="ft-solutions">Solutions</h2><a href="./solutions/small-business/">Small business</a><a href="./solutions/enterprise/">Enterprise</a><a href="./solutions/saas/">SaaS companies</a><a href="./industries/">All industries</a></nav>
+  <nav class="footer-col" aria-labelledby="ft-industries"><h2 id="ft-industries">Industries</h2><a href="./industries/healthcare/">Healthcare</a><a href="./industries/real-estate/">Real estate</a><a href="./industries/insurance/">Insurance</a><a href="./industries/travel/">Travel &amp; hotels</a><a href="./industries/ecommerce/">E-commerce</a></nav>
+  <nav class="footer-col" aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><a href="./contact/">Contact us</a><a href="./contact/#message">Book a demo</a><a href="./resources/add-ai-chatbot-to-website/">Guides</a><a href="https://kiyado.com/" target="_blank" rel="noopener">Kiyado Innovations</a></nav>
+ </div>
+ <div class="footer-bottom"><span>© 2026 VOXYLO · Kiyado Innovations LLP</span><span><a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a> · <a href="./cookies/">Cookies</a></span></div>
+</div></footer>
+<!-- /site:footer -->
+
+  <button class="chat-launch" id="chatLaunch"><i></i> Have a question?</button>
+  <div class="chat-window" id="chatWindow" aria-label="VOXYLO sample chat"><div class="chat-window-head"><div><strong>A little VOXYLO demo</strong><small>A sample conversation on this page</small></div><button id="chatClose" aria-label="Close chat">×</button></div><div class="chat-window-body" id="chatBody"><div class="chat-msg">Hello. What would you like to know about VOXYLO?</div></div><form class="chat-window-form" id="chatForm"><input id="chatInput" placeholder="Write a message…" aria-label="Your message"><button type="submit">Send</button></form></div>
+
+  <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="eyebrow">A conversation with our team</div><h2 id="modalTitle">Tell us what your customers need.</h2><p>Share a few details and your email app will open with a message to our team. No automated booking is connected in this prototype.</p><form id="demoForm"><div class="form-grid"><div class="form-field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Your name"></div><div class="form-field"><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div><div class="form-field"><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div><div class="form-field"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>Voice receptionist</option><option>Website chat</option><option>Voice and chat</option><option>Integrations / custom workflows</option><option>Not sure yet</option></select></div><div class="form-field full"><label for="message">What would you like to improve?</label><textarea id="message" name="message" placeholder="Tell us about the calls, questions or tasks your team handles…"></textarea></div></div><button class="btn coral form-submit" type="submit">Prepare my enquiry ↗</button><div class="form-note">This opens a pre-filled email in your mail app. Your details are not sent from this demo page.</div></form></div></div>
+
+  <script>
+    const $ = (s,root=document)=>root.querySelector(s); const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+    $('#year').textContent=new Date().getFullYear();
+    $$('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')}));
+    $('#scanButton').addEventListener('click',()=>{const input=$('#websiteUrl');const result=$('#urlResult');if(!input.value.trim()||!/^https?:\/\/.+\..+/.test(input.value.trim())){input.setCustomValidity('Enter a full website address, including https://');input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return}result.classList.add('show');result.querySelector('strong').textContent='Website added: '+input.value.trim();});
+    const demoReplies={
+      'Show me how it works for a new booking':'VOXYLO can ask for the details it needs, check an available booking system when connected, and confirm the next step using your business rules.',
+      'What happens if the assistant is unsure?':'It should not guess. You can set it to ask a follow-up question, explain what it cannot confirm, or bring a member of your team into the conversation.',
+      'Can a person take over the conversation?':'Yes. Human handoff can be part of the workflow. Your team decides when a conversation should be passed to a person.'
+    };
+    $$('.demo-choices button').forEach(btn=>btn.addEventListener('click',()=>{const thread=$('#conversationThread');const user=document.createElement('div');user.className='bubble customer';user.innerHTML='<small>You</small>'+btn.dataset.demoChoice;const reply=document.createElement('div');reply.className='bubble voxylo';reply.innerHTML='<small>VOXYLO</small>'+demoReplies[btn.dataset.demoChoice];thread.append(user,reply);thread.scrollTop=thread.scrollHeight;}));
+    const chatWindow=$('#chatWindow');$('#chatLaunch').addEventListener('click',()=>chatWindow.classList.toggle('open'));$('#chatClose').addEventListener('click',()=>chatWindow.classList.remove('open'));
+    $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#chatInput');const val=input.value.trim();if(!val)return;const body=$('#chatBody');const user=document.createElement('div');user.className='chat-msg user';user.textContent=val;body.append(user);const reply=document.createElement('div');reply.className='chat-msg';reply.textContent=/price|cost|plan/i.test(val)?'Pricing depends on the way you want to use VOXYLO. Our team can talk through the right setup with you.':/voice|phone|call/i.test(val)?'VOXYLO can support customer calls with a voice receptionist that answers, clarifies and follows the workflows you configure.':/human|person|team|support/i.test(val)?'People are part of the experience. You can define when your team should step in, and our team can help you with setup.':'Thanks for asking. I can share a little about the product, or you can leave your details and speak with our team.';body.append(reply);body.scrollTop=body.scrollHeight;input.value=''});
+    const modal=$('#demoModal');function openModal(){modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#name').focus(),80)}function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+    $$('[data-open-demo]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openModal()}));$('#modalClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();chatWindow.classList.remove('open')}});
+    $('#demoForm').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target);const subject=encodeURIComponent('VOXYLO enquiry — '+(data.get('company')||data.get('name')));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nCompany: '+data.get('company')+'\nInterest: '+data.get('interest')+'\n\nWhat they would like to improve:\n'+data.get('message'));window.location.href='mailto:hello@kiyado.com?subject='+subject+'&body='+body;closeModal()});
+  </script>
 </body>
 </html>
