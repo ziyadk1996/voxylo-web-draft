@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://voxylo.cloud/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
-  <url><loc>https://voxylo.cloud/contact/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voxylo.cloud/cookies/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://voxylo.cloud/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://voxylo.cloud/contact/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://voxylo.cloud/cookies/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://voxylo.cloud/industries/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://voxylo.cloud/integrations/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voxylo.cloud/privacy/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voxylo.cloud/terms/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://voxylo.cloud/privacy/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://voxylo.cloud/terms/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://voxylo.cloud/industries/automotive/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/industries/ecommerce/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/industries/education/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -32,9 +32,9 @@
   <url><loc>https://voxylo.cloud/integrations/whatsapp/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/integrations/woocommerce/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/integrations/wordpress/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voxylo.cloud/products/ai-chatbot/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voxylo.cloud/products/ai-receptionist/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voxylo.cloud/resources/add-ai-chatbot-to-website/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://voxylo.cloud/products/ai-chatbot/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://voxylo.cloud/products/ai-receptionist/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://voxylo.cloud/resources/add-ai-chatbot-to-website/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/solutions/ai-sales-chatbot/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/solutions/enterprise/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://voxylo.cloud/solutions/saas/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>

@@ -112,11 +112,11 @@
 .saved.show{opacity:1}
 .legal-hero{padding:32px 0 48px}
 .legal-hero .hero-grid{grid-template-columns:1.25fr .75fr}
-.legal-hero h1{font:700 var(--fs-display)/1.05 var(--font-heading);letter-spacing:-.02em;margin:16px 0 16px}
+.legal-hero h1{font-weight:700;margin:16px 0 16px}
 .legal-hero .hero-image{height:380px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:13px}
 .meta span{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
-.meta .draft{background:var(--color-surface-tint);border-color:#cfe6b3;color:var(--coral-dark)}
+.meta .draft{background:var(--color-surface-tint);border-color:#bfe6e5;color:var(--coral-dark)}
 .legal{background:var(--white);border-top:1px solid var(--line);padding:56px 0 96px;border-radius:var(--radius-lg)}
 .legal-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start}
 .legal-grid>*{min-width:0}
@@ -127,14 +127,14 @@
 .toc a:hover{color:var(--ink)}
 .doc{max-width:760px}
 .doc section{padding-top:8px;margin-bottom:40px;scroll-margin-top:20px}
-.doc h2{font:700 var(--fs-h2)/1.15 var(--font-heading);margin:0 0 12px}
-.doc h3{font:600 17px/1.4 var(--font-body);margin:20px 0 8px}
+.doc h2{font-weight:700;margin:0 0 12px}
+.doc h3{font-weight:600;margin:20px 0 8px}
 .doc p,.doc li{color:#465d57}
 .doc ul{padding-left:20px}
 .doc li{margin:4px 0}
 .doc a{color:var(--coral-dark);text-decoration:underline;text-underline-offset:3px}
 .short{background:var(--sage);border-radius:var(--radius-lg);padding:24px 32px;margin-bottom:48px}
-.short h2{font-size:var(--fs-h2);margin-bottom:8px}
+.short h2{margin-bottom:8px}
 .short ul{margin:0}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .roles>div{border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 20px;background:var(--paper)}
@@ -150,7 +150,7 @@
 .route{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
 .route img{width:100%;height:150px;object-fit:cover}
 .route>div{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
-.route h3{font:700 24px/1.2 var(--font-heading);margin:0}
+.route h3{font-weight:700;margin:0}
 .route p{margin:0;font-size:14px;color:var(--muted);flex:1}
 .route a{font-size:14px;font-weight:600;color:var(--coral-dark);word-break:break-word}
 .route .ph{font-size:12px}
@@ -175,8 +175,8 @@
 .next p{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .details{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .details>div{background:var(--paper);border:1px solid var(--line);padding:20px 24px;border-radius:var(--radius-lg)}
-.details h3{font:700 22px var(--font-heading);margin:0 0 8px}
-.details p{margin:0;font-size:15px;color:#4b625c}
+.details h3{font-weight:700;margin:0 0 8px}
+.details p{margin:0;color:#4b625c}
 @media(max-width:900px){.routes{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr;gap:32px}.details{grid-template-columns:1fr}}
 @media(max-width:560px){.routes{grid-template-columns:1fr}.cform{grid-template-columns:1fr;padding:20px}.legal-hero .hero-image{display:none}}
 </style>
@@ -188,7 +188,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <!-- site:header -->
 <header class="vx-header" role="banner"><div class="vx-nav">
- <a class="vx-brand" href="../" aria-label="VOXYLO home"><img src="../assets/brand/voxylo-logo.webp" alt="VOXYLO" width="320" height="97"></a>
+ <a class="vx-brand" href="../" aria-label="VOXYLO home"><img src="../assets/brand/voxylo-logo.webp" alt="VOXYLO" width="668" height="200"></a>
  <nav class="vx-links" id="vxLinks" aria-label="Main navigation">
   <div class="vx-drop"><button type="button" aria-expanded="false">Products <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">For phone calls</span><a href="../products/ai-receptionist/">AI Voice Receptionist</a><a href="../solutions/small-business/ai-receptionist/">For small business</a><a href="../industries/healthcare/dental-answering-service/">Dental answering service</a><a href="../industries/healthcare/medical-answering-service/">Medical answering service</a></div><div class="vx-col"><span class="vx-head">For your website</span><a href="../products/ai-chatbot/">Website AI Chat</a><a href="../solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="../resources/add-ai-chatbot-to-website/">Add it to your site</a></div><div class="vx-col"><span class="vx-head">Platform</span><a href="../#how-it-works">How VOXYLO works</a><a href="../integrations/">Integrations</a></div></div><aside class="vx-feature"><span class="vx-kicker">See it live</span><b>Hear VOXYLO answer your calls</b><p>A 20-minute walkthrough using your own website and FAQs.</p><a class="vx-feature-btn" href="../contact/#message">Book a demo <span aria-hidden="true">→</span></a></aside></div></div></div>
   <div class="vx-drop"><button type="button" aria-expanded="false">Solutions <svg class="vx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="vx-mega"><div class="vx-mega-inner"><div class="vx-mega-main"><div class="vx-col"><span class="vx-head">By business size</span><a href="../solutions/small-business/">Small business</a><a href="../solutions/small-business/ai-receptionist/">AI receptionist for small business</a><a href="../solutions/enterprise/">Enterprise</a></div><div class="vx-col"><span class="vx-head">By goal</span><a href="../solutions/ai-sales-chatbot/">AI sales chatbot</a><a href="../products/ai-receptionist/">AI phone receptionist</a><a href="../products/ai-chatbot/">Website AI chat</a></div><div class="vx-col"><span class="vx-head">By team</span><a href="../solutions/saas/">SaaS companies</a><a href="../industries/">Industry teams</a></div></div><aside class="vx-feature"><span class="vx-kicker">Not sure where to start?</span><b>Tell us how customers reach you</b><p>We’ll suggest the right setup for your team.</p><a class="vx-feature-btn" href="../contact/">Talk to our team <span aria-hidden="true">→</span></a></aside></div></div></div>
@@ -276,7 +276,7 @@
 <footer class="site-footer" role="contentinfo"><div class="wrap">
  <div class="footer-grid">
   <div class="footer-brand">
-   <a href="../" aria-label="Voxylo home"><img src="../assets/brand/voxylo-logo-white.webp" alt="Voxylo" width="320" height="97" loading="lazy"></a>
+   <a href="../" aria-label="Voxylo home"><img src="../assets/brand/voxylo-logo-white.webp" alt="VOXYLO" width="668" height="200" loading="lazy"></a>
    <p>Human-like customer conversations across voice and chat, with a real team behind the technology.</p>
    <p>A Kiyado Labs product by Kiyado Innovations LLP · Kozhikode, India</p>
   </div>

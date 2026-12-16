@@ -32,7 +32,7 @@
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .trustline{display:flex;align-items:center;gap:8px;margin-top:24px;font-size:13px;color:var(--color-text-muted)}
 .trustline b{color:var(--color-text)}
-.trustdot{width:7px;height:7px;background:#8dbf58;border-radius:50%;flex:none}
+.trustdot{width:7px;height:7px;background:#009f9e;border-radius:50%;flex:none}
 .hero-image{height:545px;position:relative}
 .hero-image>img{width:87%;height:100%;margin-left:auto;object-fit:cover;border-radius:48% 48% 3px 3px}
 .image-note{position:absolute;left:0;bottom:28px;background:var(--color-surface);padding:16px 20px;width:250px;box-shadow:var(--shadow);border-left:4px solid var(--color-accent);border-radius:var(--radius-sm)}
@@ -67,7 +67,7 @@
 .use-card h3{font:700 var(--fs-h3)/var(--lh-heading) var(--font-heading);margin:12px 0 8px}
 .use-card p{font-size:14px;color:var(--color-text-muted);line-height:1.75;margin:0}
 .use-card a{border-bottom:1px solid var(--color-primary)}
-.guard{background:var(--color-dark);color:#f3f9eb}
+.guard{background:var(--color-dark);color:#f4f9f9}
 .guard .eyebrow{color:var(--color-accent-on-dark)}
 .guard .section-head p{color:var(--color-text-muted-on-dark)}
 .guard-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -121,7 +121,7 @@
 .plan{background:var(--color-surface);border:1px solid var(--color-border);padding:32px 24px;display:flex;flex-direction:column;position:relative;border-radius:var(--radius-lg)}
 .plan.featured{border:2px solid var(--color-primary);box-shadow:var(--shadow)}
 .plan .tag{position:absolute;top:-13px;left:28px;background:var(--color-primary);color:#ffffff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
-.plan h3{font:700 28px var(--font-heading);margin:0}
+.plan h3{margin:0}
 .plan .for{font-size:14px;color:var(--color-text-muted);margin:4px 0 16px;min-height:44px}
 .price{font:700 44px/1 var(--font-heading);margin:0}
 .price small{font:500 14px var(--font-body);color:var(--color-text-muted)}
@@ -219,8 +219,8 @@ a.integration:hover, .rel:hover, .type:hover, .use-card:hover { transform: trans
 .use-num, .step .n, .guard-item .n { font-variant-numeric: tabular-nums; }
 
 /* Section rhythm: soft brand gradient on the hero and a dark final call to action */
-.hero { background:radial-gradient(1200px 500px at 85% 0%, rgba(141, 191, 88, .12), transparent 60%); }
-.cta { background:linear-gradient(135deg, var(--brand-teal-ink), var(--brand-teal)); color:var(--color-text-on-dark); }
+.hero { background:radial-gradient(1200px 500px at 85% 0%, rgba(0,159,158, .12), transparent 60%); }
+.cta { background:linear-gradient(135deg, var(--brand-teal-ink), #1a2b4c); color:var(--color-text-on-dark); }
 .cta h2 { color:#fff; }
 .cta p { color:var(--color-text-muted-on-dark); }
 .cta .eyebrow { color:var(--color-accent-on-dark); }

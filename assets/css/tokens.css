@@ -5,32 +5,34 @@
    ========================================================================== */
 :root {
   /* ---- Brand palette (logo kit) ---- */
-  --brand-teal: #006a5e;        /* wordmark */
-  --brand-teal-deep: #005b4e;   /* dark backgrounds, hover */
-  --brand-teal-ink: #003d35;    /* darkest surfaces */
-  --brand-lime: #8dbf58;        /* brandmark */
-  --brand-lime-light: #a9d37c;  /* accents on dark backgrounds */
-  --brand-mint: #f3f9eb;        /* logo background */
+  --brand-teal: #007f7e;        /* teal for text, links, buttons (4.84:1 on white) */
+  --brand-teal-deep: #006867;   /* dark backgrounds, hover */
+  --brand-teal-ink: #101d36;    /* darkest surfaces */
+  --brand-lime: #009f9e;        /* partner bright teal: icons, outlines, on navy only */
+  --brand-lime-light: #4fd1cf;  /* accents on dark backgrounds */
+  --brand-mint: #f4f9f9;        /* logo background */
 
   /* ---- Semantic colours (use these in components) ---- */
   --color-bg: #ffffff;              /* page background: white */
-  --color-bg-alt: #f5f8f2;          /* alternate section: barely-there green */
+  --color-bg-alt: #e8f5f5;          /* alternate section: light teal tint */
   --color-surface: #ffffff;
-  --color-surface-tint: #ecf3e4;    /* small tinted chips/notes only */
-  --color-text: #0b2b26;
-  --color-text-muted: #4f625c;
-  --color-text-on-dark: #f3f9eb;
-  --color-text-muted-on-dark: #d3e3dc;
-  --color-accent-text: #4d7a1f;     /* lime as TEXT on light bg (5.1:1) */
-  --color-border: #e1e8dc;
-  --color-border-strong: #c7d3c0;
+  --color-surface-tint: #f3f9f9;    /* small tinted chips/notes only */
+  --color-text: #101d36;
+  --color-text-muted: #4a5872;
+  --color-text-on-dark: #f4f9f9;
+  --color-text-muted-on-dark: #c5cedd;
+  --color-accent-text: #007f7e;     /* teal as TEXT on light bg (4.84:1) */
+  --color-border: #e2e8ef;
+  --color-border-strong: #c9d2de;
   --color-primary: var(--brand-teal);
   --color-primary-hover: var(--brand-teal-deep);
   --color-accent: var(--brand-lime);
-  --color-accent-on-dark: #c8e6a4;  /* lime as TEXT on dark/teal (4.75:1+) */
-  --color-dark: #004a40;
-  --color-focus: #8dbf58;
-  --color-selection: #cfe6b3;
+  --color-accent-on-dark: #4fd1cf;  /* teal as TEXT on navy (9.08:1) */
+  --color-dark: #101d36;
+  --color-eyebrow: #008484;         /* small label text above headings (4.53:1 on white) */
+  --color-eyebrow-on-tint: #007676; /* eyebrow on tinted sections (4.88:1 on #e8f5f5) */
+  --color-focus: #009f9e;
+  --color-selection: #bfe6e5;
 
   /* ---- Typography ---- */
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -68,7 +70,7 @@
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --space-9: 96px; --space-10: 120px;
-  --section-y: clamp(64px, 5vw + 32px, 96px);   /* every section's top/bottom padding */
+  --section-y: clamp(48px, 3vw + 24px, 72px);   /* every section's top/bottom padding */
 
   /* ---- Layout ---- */
   --max: 1180px;
@@ -78,9 +80,9 @@
   --radius: 12px;      /* menus, small cards */
   --radius-lg: 18px;   /* cards, images, panels */
   --radius-pill: 999px;
-  --shadow: 0 18px 50px rgba(11, 43, 38, .10);
-  --shadow-sm: 0 1px 2px rgba(11, 43, 38, .04), 0 6px 20px rgba(11, 43, 38, .06);
-  --shadow-hover: 0 2px 4px rgba(11, 43, 38, .05), 0 16px 40px rgba(11, 43, 38, .12);
+  --shadow: 0 18px 50px rgba(16,29,54, .10);
+  --shadow-sm: 0 1px 2px rgba(16,29,54, .04), 0 6px 20px rgba(16,29,54, .06);
+  --shadow-hover: 0 2px 4px rgba(16,29,54, .05), 0 16px 40px rgba(16,29,54, .12);
   --transition: .2s ease;
 
   /* ---- Legacy names (older page styles still use these) ---- */

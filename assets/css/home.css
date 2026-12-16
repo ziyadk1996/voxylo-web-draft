@@ -1,0 +1,154 @@
+/* ==========================================================================
+   HOME PAGE ONLY (index.html). Loads after global.css.
+   Brings the home page closer to the client reference: light teal tint
+   sections, teal heading highlights, teal icon tiles. No gradients.
+   Contrast (WCAG AA): navy #101D36 on tint 15.0 | #008484 eyebrow 4.53 on white
+   | #009F9E large heading text on white 3.25 (large text needs 3:1)
+   | #007F7E large heading text on tint 4.4 | #4FD1CF on navy 9.08
+   ========================================================================== */
+:root {
+  --home-tint: #e8f5f5;
+}
+
+/* 1. Section backgrounds: white by default, tint on three, IDs beat global rule 14 */
+main > section#experience,
+main > section#try-it,
+main > section#industries { background: var(--color-bg); }
+main > section#products,
+main > section#integrations,
+main > section#faq { background: var(--home-tint); --color-eyebrow: var(--color-eyebrow-on-tint); }
+main > section.people { background: var(--color-bg); }
+
+/* 2. Teal highlight in headings (large text only) */
+.hero h1 em { color: var(--brand-lime); }                 /* #009F9E on white */
+main h2 em.serif { color: var(--brand-lime); font-style: normal; }
+#products h2 em.serif { color: var(--brand-teal); }      /* #007F7E on tint */
+
+/* 3. Teal icon tiles and ticks */
+.conversation-points span {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px;
+  border-radius: 50%; background: rgba(0,159,158,.18); color: var(--color-accent-on-dark); font-size: 13px;
+}
+.setup-step-num { background: var(--home-tint); color: var(--brand-teal-deep); border: 1.5px solid var(--brand-lime); }
+.integration-icon {
+  width: 40px; height: 40px; border-radius: var(--radius);
+  background: var(--home-tint); color: var(--brand-teal-deep);
+}
+#integrations .integration { background: var(--color-surface); }
+
+/* ==========================================================================
+   4. HERO (matches the client reference). Own .hx-* classes so older
+      hero rules in global.css do not apply. Flat colours, no gradients.
+   ========================================================================== */
+.hero.hx { position: relative; overflow: hidden; background: #fff; padding: 72px 0 96px; }
+.hx-shape { position: absolute; right: -12%; top: 6%; width: 62%; height: 92%; background: var(--home-tint); border-radius: 50% 0 0 50% / 60% 0 0 60%; z-index: 0; }
+.hx-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.hx-eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-eyebrow); margin-bottom: 16px; }
+.hero.hx h1 { color: var(--color-text); margin: 0 0 20px; max-width: 17ch; }
+.hero.hx h1 em { font-style: normal; color: var(--brand-lime); }
+.hx-lede { font-size: 17px; line-height: 1.65; color: var(--color-text-muted); max-width: 46ch; margin: 0 0 28px; }
+.hx-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.hx-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--radius-pill); font: 700 15px/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.hx-btn-solid { background: var(--brand-teal); color: #fff; border: 0; }            /* white on #007F7E 4.84 */
+.hx-btn-solid:hover { background: var(--brand-teal-deep); }
+.hx-btn-line { background: #fff; color: var(--color-text); border: 1.5px solid var(--color-text); }
+.hx-play { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 9px; }
+.hx-trust { display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 1.4; color: var(--color-text-muted); }
+.hx-avatars { display: flex; }
+.hx-avatars img { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; box-shadow: none; }
+.hx-avatars img:first-child { margin-left: 0; }
+.hx-visual { position: relative; padding: 0 0 0 72px; }
+.hx-photo { display: block; width: 100%; height: 480px; object-fit: cover; border-radius: 24px; box-shadow: 0 20px 48px rgba(16,29,54,.16); }
+.hx-checks { position: absolute; left: 0; top: 24px; margin: 0; padding: 16px 18px; list-style: none; background: #fff; border-radius: 16px; box-shadow: 0 12px 32px rgba(16,29,54,.14); display: grid; gap: 10px; font-size: 13px; font-weight: 600; color: var(--color-text); }
+.hx-checks li { display: flex; align-items: center; gap: 10px; }
+.hx-checks li::before { content: '✓'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--brand-lime); color: var(--color-text); font-size: 11px; font-weight: 800; }
+.hx-note { position: absolute; left: 24px; bottom: -24px; background: #fff; border-radius: 16px; padding: 18px 22px; box-shadow: 0 12px 32px rgba(16,29,54,.14); }
+.hx-note strong { font-size: 20px; line-height: 1.2; color: var(--color-text); }
+@media (max-width: 900px) {
+  .hx-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hx-shape { width: 100%; right: -30%; top: auto; bottom: 0; height: 50%; }
+  .hx-visual { padding: 0; }
+  .hx-photo { height: 340px; }
+  .hx-checks { left: 16px; top: 16px; }
+  .hx-note { left: 16px; bottom: -20px; }
+}
+
+
+/* ==========================================================================
+   6. COMPACT: less vertical space, shorter images, less scrolling
+   ========================================================================== */
+.hero.hx { padding: 48px 0 72px; }
+.hx-photo { height: 420px; }
+.section-head { margin-bottom: 32px; }
+.experience-grid, .conversation-grid, .faq-grid { gap: 48px; }
+.setup-grid, .integration-grid, .people-grid { gap: 48px; }
+.experience-photo { height: 420px; }
+.setup-photo { height: 400px; }
+.people-photo { height: 340px; }
+.product-card, .product-card img { min-height: 280px; }
+.industry, .industry img { min-height: 0; height: 200px; }
+.setup-step { padding: 12px 0; }
+.faq-q { padding: 16px 0; }
+
+/* ==========================================================================
+   7. BOLDER: key labels
+   ========================================================================== */
+.setup-step strong, .integration, .industry-label strong, .faq-q { font-weight: 700; }
+.section-head p, .experience-copy p, .setup-copy > p, .integration-grid p, .people-copy p { font-size: 15px; }
+
+/* ==========================================================================
+   8. ICONS: proof strip and integration tiles (inline SVG line icons)
+   ========================================================================== */
+.proof-item { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.proof-item b { font-weight: 800; }
+.proof-ic, .integration-icon {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px;
+  border-radius: var(--radius); background: var(--home-tint); color: var(--brand-teal-deep);
+  border: 0;
+}
+.integration-icon svg { width: 22px; height: 22px; }
+
+/* ==========================================================================
+   9. STATS STRIP under the hero (client reference): 4 big teal numbers in a
+      white card with dividers. Own .hx-stats classes (not .proofbar).
+      #007F7E numbers are large text: 4.84:1 on white.
+   ========================================================================== */
+.hx-stats { position: relative; z-index: 2; margin-top: -32px; }
+.hx-stats-card {
+  list-style: none; margin: 0; padding: 24px 8px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.hx-stats-card li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 16px; text-align: center; }
+.hx-stats-card li + li { border-left: 1px solid var(--color-border); }
+.hx-stats-card strong {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.1; font-weight: var(--fw-extrabold);
+  letter-spacing: -.02em; color: var(--brand-teal);
+}
+.hx-stats-card strong svg { width: .7em; height: .7em; }
+.hx-stats-card span:not(.ph) { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.hx-stats-card .ph { font-size: 11px; margin-top: 4px; }
+.hx-stats + section { padding-top: calc(var(--section-y) + 8px); }
+@media (max-width: 720px) {
+  .hx-stats-card { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .hx-stats-card li:nth-child(3) { border-left: 0; }
+}
+
+/* ==========================================================================
+   10. EXPERIENCE: icon tiles instead of 01/02/03, white overlay card on photo
+   ========================================================================== */
+.hx-ic {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border-radius: var(--radius); background: var(--home-tint); color: var(--brand-teal-deep);
+}
+.experience .principle { display: flex; gap: 16px; align-items: flex-start; }
+.experience .principle strong { font-weight: var(--fw-bold); }
+.experience .caption-card {
+  background: var(--color-surface); box-shadow: var(--shadow); border: 1px solid var(--color-border);
+  right: -24px; bottom: 24px;
+}
+.experience .caption-card .serif { font-size: 22px; font-weight: var(--fw-extrabold); }
+.experience .caption-card p { color: var(--color-text-muted); }
+@media (max-width: 900px) { .experience .caption-card { right: 16px; bottom: 16px; } }

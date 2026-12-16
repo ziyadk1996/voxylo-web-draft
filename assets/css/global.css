@@ -66,10 +66,10 @@ main h3 { font-size: var(--fs-h3); }
   padding:clamp(32px, 4vw, 56px);
   border-radius: calc(var(--radius-lg) + 6px);
   color:var(--color-text-on-dark);
-  background:radial-gradient(520px 320px at 100% 0%, rgba(141, 191, 88, .38), transparent 70%),
-    radial-gradient(420px 260px at 0% 100%, rgba(141, 191, 88, .14), transparent 70%),
-    linear-gradient(140deg, var(--brand-teal), var(--brand-teal-ink));
-  box-shadow: 0 24px 60px rgba(0, 61, 53, .25);
+  background:radial-gradient(520px 320px at 100% 0%, rgba(0,159,158, .38), transparent 70%),
+    radial-gradient(420px 260px at 0% 100%, rgba(0,159,158, .14), transparent 70%),
+    linear-gradient(140deg, #1a2b4c, var(--brand-teal-ink));
+  box-shadow: 0 24px 60px rgba(16,29,54, .25);
 }
 .cta-copy { max-width: 620px; }
 .cta-card h2 { color:#fff; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); margin:12px 0 8px; max-width: 22ch; }
@@ -86,7 +86,7 @@ main h3 { font-size: var(--fs-h3); }
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .js .reveal.is-in { opacity: 1; transform: none; }
   .btn, .vx-btn { transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition); }
-  .btn:hover, .vx-btn:hover { box-shadow: 0 8px 20px rgba(0, 61, 53, .18); }
+  .btn:hover, .vx-btn:hover { box-shadow: 0 8px 20px rgba(16,29,54, .18); }
 }
 
 @media (max-width: 760px) {
@@ -183,6 +183,24 @@ main input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), main
 
 /* ---- 12. Section rhythm (strict): light sections alternate white / alt automatically.
    Excluded: hero, proof strip, the one dark section, team band, CTA band. ---- */
-main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]) { background: var(--color-bg) !important; }
-main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]):nth-of-type(odd) { background: var(--color-bg-alt) !important; }
+main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]) { background: var(--color-bg); }
+main > section:not(.hero):not(.proofbar):not(.guard):not(.dark):not(.conversation):not(.strip):not(.teamband):not(.cta-band):not(.legal-hero):not(.article-hero):not([class*="hero"]):nth-of-type(odd) {
+  background: var(--color-bg-alt);
+  /* darker teal text on the tint keeps 4.5:1 */
+  --color-eyebrow: var(--color-eyebrow-on-tint);
+  --color-accent-text: var(--color-eyebrow-on-tint);
+  --color-primary: var(--brand-teal-deep);
+  --coral: var(--brand-teal-deep);
+}
 .proofbar + section, .hero + section:not(.proofbar) { padding-top: calc(var(--section-y) + 24px); }
+
+/* ---- 15. Heading highlight: the <em> part of a heading is teal (large text, 3:1 rule) ---- */
+.hero h1 em, main h2 em { font-style: normal; color: var(--brand-lime); }
+main > section:nth-of-type(odd) h2 em { color: var(--brand-teal-deep); }   /* on tint */
+:is(.dark, .conversation, .guard, .teamband, .cta-band, .strip) h2 em { color: var(--color-accent-on-dark); }
+
+/* ---- 16. FAQ (strict): one size for every FAQ on the site ----
+   Question: 17px bold heading font. Answer: 15px body, muted. */
+.faq-q, main details > summary { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: var(--fw-bold); line-height: 1.35; color: var(--color-text); }
+.faq-a, main details > p, main details > div { font-size: .9375rem; line-height: var(--lh-body); color: var(--color-text-muted); }
+.faq-title p { font-size: .9375rem; line-height: var(--lh-body); }

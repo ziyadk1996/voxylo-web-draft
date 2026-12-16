@@ -15,10 +15,10 @@
   backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  box-shadow: 0 1px 2px rgba(11, 43, 38, .04), 0 8px 24px rgba(11, 43, 38, .06);
+  box-shadow: 0 1px 2px rgba(16,29,54, .04), 0 8px 24px rgba(16,29,54, .06);
   transition: box-shadow .3s ease, background .3s ease, height .3s ease;
 }
-.vx-header.is-scrolled .vx-nav { height: 58px; background:rgba(255, 255, 255, .9); box-shadow: 0 2px 4px rgba(11, 43, 38, .05), 0 14px 36px rgba(11, 43, 38, .12); }
+.vx-header.is-scrolled .vx-nav { height: 58px; background:rgba(255, 255, 255, .9); box-shadow: 0 2px 4px rgba(16,29,54, .05), 0 14px 36px rgba(16,29,54, .12); }
 .vx-brand { display: flex; align-items: center; flex: none; }
 .vx-brand img { height: 30px; width: auto; }
 
@@ -66,7 +66,7 @@
 /* Feature card (same gradient as the CTA card above the footer) */
 .vx-feature {
   border-radius: var(--radius-lg); padding:24px;
-  background:radial-gradient(260px 200px at 100% 0%, rgba(141, 191, 88, .38), transparent 70%), linear-gradient(150deg, var(--brand-teal), var(--brand-teal-ink));
+  background:radial-gradient(260px 200px at 100% 0%, rgba(0,159,158, .38), transparent 70%), linear-gradient(150deg, #1a2b4c, var(--brand-teal-ink));
   color:var(--color-text-on-dark); display: flex; flex-direction: column; gap:8px;
 }
 .vx-kicker { font-size: 12px; font-weight: var(--fw-bold); letter-spacing: .1em; text-transform: uppercase; color:var(--brand-lime-light); }
@@ -130,7 +130,7 @@
     display: flex; position: fixed; z-index: 45; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
     min-height: 52px; align-items: center; justify-content: center; gap:8px;
     background:var(--color-primary); color:#fff; font-weight: var(--fw-bold);
-    border-radius: var(--radius-pill); box-shadow: 0 10px 30px rgba(0, 61, 53, .35);
+    border-radius: var(--radius-pill); box-shadow: 0 10px 30px rgba(16,29,54, .35);
     transition: transform .25s ease, opacity .25s ease;
   }
   .vx-mobile-cta.is-hidden { transform: translateY(150%); opacity: 0; pointer-events: none; }
@@ -142,7 +142,7 @@
 /* Breadcrumbs */
 .crumbs { font-size: var(--fs-xs); color:var(--color-text-muted); padding:20px 0 0; }
 .crumbs a:hover { color:var(--color-primary); }
-.crumbs span { margin:0 8px; color:#7d948c; }
+.crumbs span { margin:0 8px; color:#4a5872; }
 
 /* Announcement bar: slim line above the floating header */
 .announcement { background:transparent; color:var(--color-text-muted); text-align: center; padding:8px 16px 0; font-size: var(--fs-xs); }
